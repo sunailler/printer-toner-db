@@ -48,6 +48,9 @@ jobs:
       - name: Full database audit (dedupe & fix)
         run: python build/china_audit.py
 
+      - name: Unify consumable names (category + color)
+        run: python build/china_name.py
+
       - name: Commit
         run: |
           git config user.name  "toner-db-bot"
