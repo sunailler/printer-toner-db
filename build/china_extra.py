@@ -128,7 +128,7 @@ def slim(codes):
 
 
 def merge_drum_toner(data):
-    """鼓粉分离：同一机型有粉盒 + 鼓组件时，合并成「粉盒 X｜硒鼓 Y」一条"""
+    """鼓粉分离：同一机型有粉盒 + 鼓组件时，合并成一条"""
     m2roles = {}
     for (b, c), ms in data.items():
         r = role_of(b, c)
@@ -202,6 +202,7 @@ def main():
     open('printer-toner.csv', 'w', encoding='utf-8').write('\n'.join(lines))
 
     meta = json.load(open('meta.json', encoding='utf-8'))
+    meta['version'] = d.get('version', meta.get('version'))   # 版本号以 data.json 为准，避免并发构建写歪
     meta['groups'] = len(groups)
     meta['pairs'] = pairs
     meta['models'] = models
