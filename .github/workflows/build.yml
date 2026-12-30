@@ -33,6 +33,12 @@ jobs:
       - name: Fujifilm Apeos extras
         run: python build/china_fuji.py
 
+      - name: Panasonic fax ribbons
+        run: python build/china_panasonic.py
+
+      - name: Epson dot-matrix ribbons
+        run: python build/china_epson_dot.py
+
       - name: China market extras
         run: python build/china_more.py
 
