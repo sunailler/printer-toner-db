@@ -30,6 +30,9 @@ jobs:
       - name: China market aliases
         run: python build/china_extra.py
 
+      - name: Fujifilm Apeos extras
+        run: python build/china_fuji.py
+
       - name: China market extras
         run: python build/china_more.py
 
