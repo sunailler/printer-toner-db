@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 第二轮中文市场补充（在 china_extra 之后跑）：
-1) 惠普 88A 适用机型补全，并把惠普 OEM 零件号并到国内通用叫法
-2) 理光 M2810 系列、佳能加墨式 GI-890、联想睿省 LT201／LD201
-3) 速印机补全：理想 RZ／RV 系列、佳文 Cavon（油墨＋版纸）
+1) 惠普 88A 适用机型补全，惠普 OEM 零件号并入国内叫法（CC388A→88A 等）
+2) 惠普机型名去 LaserJet 前缀，同型号大小写重复合并
+3) 理光 M2810 系列、佳能 GI-890、联想 LT201／LD201
+4) 速印机：理想 RZ／RV、佳文 Cavon（油墨＋版纸）
 """
 import json
 import os
@@ -70,6 +71,26 @@ HP_OEM_ALIAS = {
     'W2083A': '118A',
 }
 
+HP_PREFIXES = ('HP LaserJet Pro ', 'HP LaserJet ', 'LaserJet Pro ', 'LaserJet ', 'HP ')
+
+
+def norm_model(brand, m):
+    """惠普机型去掉 LaserJet 前缀，型号更干净，也便于按数字模糊搜。"""
+    if brand == '惠普':
+        for p in HP_PREFIXES:
+            if m.upper().startswith(p.upper()):
+                return m[len(p):].strip()
+    return m
+
+
+def dedup_ci(models):
+    best = {}
+    for m in models:
+        k = m.upper().replace(' ', '')
+        if k not in best or len(m) < len(best[k]):
+            best[k] = m
+    return set(best.values())
+
 
 def main():
     d = json.load(open('data.json', encoding='utf-8'))
@@ -87,6 +108,12 @@ def main():
             data.setdefault(('惠普', cn), set()).update(src)
 
     merge_drum_toner(data)
+
+    # 机型名归一：去 LaserJet 前缀 + 大小写/空格重复合并
+    normalized = {}
+    for (b, c), ms in data.items():
+        normalized[(b, c)] = dedup_ci([norm_model(b, m) for m in ms])
+    data = normalized
 
     groups = []
     for (b, c), ms in data.items():
