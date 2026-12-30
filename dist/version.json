@@ -1,1 +1,1 @@
-{"code":14,"name":"2.8","note":"修复桌面图标不显示（android:icon 挪到 application）；内置扫码、拍照识别铭牌、应用内语音","url":"https://github.com/sunailler/printer-toner-db/releases"}
+{"code":16,"name":"3.0","note":"扫码页重做 UI（取景框、四角光标、扫描光束、底部卡片、手电切换）；无系统语音时退回输入法语音","url":"https://github.com/sunailler/printer-toner-db/releases"}
