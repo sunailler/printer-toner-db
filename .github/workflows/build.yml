@@ -24,8 +24,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Build data.json / csv / meta.json
+      - name: Build base data
         run: python build/build_db.py
+
+      - name: China market aliases
+        run: python build/china_extra.py
 
       - name: Commit
         run: |
