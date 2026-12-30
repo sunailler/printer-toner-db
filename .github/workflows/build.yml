@@ -39,6 +39,9 @@ jobs:
       - name: Epson dot-matrix ribbons
         run: python build/china_epson_dot.py
 
+      - name: HP A3 MFP consumables fix
+        run: python build/china_hp_a3.py
+
       - name: China market extras
         run: python build/china_more.py
 
