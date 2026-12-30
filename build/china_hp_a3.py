@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
-"""惠普 A3 复合机（三星平台 M433/436/437/438/439/M42523 系列）耗材纠偏。
-依据 HP 官方规格页：
-  M436 系列：56A(CF256A) / 56X(CF256X) 粉盒 + 57A(CF257A) 成像鼓
-  M437/M439：1333A(W1333A) / 1333X(W1333X) 粉盒 + 57A(CF257A) 成像鼓
-  M438：1335A(W1335A) / 1335X(W1335X)
-  M42523/M42623：1334A(W1334A) / 1334X(W1334X)
-原库把 437 误挂到 1335A，436 只挂了 M436n，且型号写的是厂商代码。
-本脚本：先从旧代码条目里摘掉这些机型，再按国内叫法（56A/1333A/1335A/57A）重建。
+"""惠普耗材纠偏（在 china_more 之前跑）：
+1) A3 复合机（三星平台 M433/436/437/438/439/M42523）粉盒与成像鼓：
+   M436：56A(CF256A)/56X(CF256X) + 57A(CF257A)；M437/M439：1333A/1333X + 57A；
+   M438：1335A/1335X；M42523/M42623：1334A/1334X
+2) 18A 里错挂的 110A 机型（136w/136nw/108w/138pnw…）摘掉；
+3) 区域代码 W1112A（境外版 110A）并入 110A，避免同一机型出两个耗材。
 """
 import json, re
 
@@ -35,6 +33,19 @@ MORE = [
     # 57A 成像鼓：同平台机型共用，80,000 页
     ('惠普', '57A', M433 + M436 + M437 + M438 + M439 + M425),
 ]
+
+
+# 出口目录把 110A 机器的机型塞进了 18A（CF218A），导致 136w/136nw 同时出现两个耗材。
+# 这些机型国内就是 110A，18A 只留 M104/M132 那一代。
+DROP = {
+    '18A': ['108w', '136w', '136nw', '138p', '138pn', '138pnw', 'MFP136a'],
+    # 脚本在 china_more 之前跑，这时条目还叫厂商代码，两个名字都要匹配
+    'CF218A': ['108w', '136w', '136nw', '138p', '138pn', '138pnw', 'MFP136a'],
+}
+
+# W1112A 是 HP 在境外销售的 110A 同一支粉盒（Laser 107/108/135/136/137 系列），
+# 不并掉就会出现“136w 有两个耗材”。
+RENAME = {'W1112A': '110A'}
 
 
 def nm(s):
@@ -71,6 +82,32 @@ def main():
         keep.append(g)
     d['groups'] = keep
 
+    # 1) 去掉错挂到 18A 的 110A 机型
+    for g in d['groups']:
+        if g[0] == '惠普' and g[1] in DROP:
+            drop = {nm(x) for x in DROP[g[1]]}
+            ms = [m for m in g[2].split(';') if m]
+            g[2] = ';'.join([m for m in ms if nm(m) not in drop])
+
+    # 2) 区域代码并入国内叫法
+    for g in list(d['groups']):
+        if g[0] != '惠普' or nm(g[1]) not in RENAME:
+            continue
+        tgt = RENAME[nm(g[1])]
+        merged = False
+        for h in d['groups']:
+            if h is not g and h[0] == '惠普' and nm(h[1]) == nm(tgt):
+                cur = [x for x in h[2].split(';') if x]
+                for m in [x for x in g[2].split(';') if x]:
+                    if m not in cur:
+                        cur.append(m)
+                h[2] = ';'.join(cur)
+                g[2] = ''
+                merged = True
+                break
+        if not merged:
+            g[1] = tgt
+
     idx = {(g[0], g[1]): g for g in d['groups']}
     for b, c, ms in MORE:
         g = idx.get((b, c))
@@ -84,6 +121,7 @@ def main():
                 cur.append(m)
         g[2] = ';'.join(cur)
 
+    # 清掉空壳（机型被摘空的旧条目）
     d['groups'] = [g for g in d['groups'] if g[2].strip()]
     d['groups'].sort(key=lambda g: (g[0], g[1]))
     json.dump(d, open('data.json', 'w', encoding='utf-8'),
