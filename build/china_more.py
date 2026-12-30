@@ -1,0 +1,95 @@
+# -*- coding: utf-8 -*-
+"""
+第二轮中文市场补充（在 china_extra 之后跑）：
+1) 理光 M2810 系列复合机粉盒、佳能加墨式 GI-890、联想睿省 LT201／LD201
+2) 速印机补全：理想 RZ／RV 系列、佳文 Cavon（油墨＋版纸）
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from china_extra import merge_drum_toner  # noqa: E402
+
+MORE = [
+    # ---- 理光 M 系列 A3 黑白复合机（来源：理光中国 M 2810N 产品页「耗材：碳粉 M 2810／M 2810H」）----
+    ('理光', '粉盒 M2810', ['M2310N', 'M2510', 'M2810', 'M2810N', 'M 2810', 'M 2810N']),
+    ('理光', '粉盒 M2810H', ['M2310N', 'M2510', 'M2810', 'M2810N', 'M 2810', 'M 2810N']),
+
+    # ---- 佳能加墨式（来源：佳能中国 G3800 规格页、佳能官方商城 GI-890 适用机型）----
+    ('佳能', 'GI-890', ['G1800', 'G1810', 'G2800', 'G2810', 'G3800', 'G3810',
+                        'G3812', 'G4800', 'G4810']),
+
+    # ---- 联想睿省系列（来源：联想商城 LT201／LD201 适用机型，鼓粉分离）----
+    ('联想', 'LT201', ['S1801', 'LJ2205', 'LJ2206W', 'M1851', 'M7206', 'M7206W',
+                       'M7216NWA', 'M7255F', 'M7256WHF', 'F2081']),
+    ('联想', 'LD201', ['S1801', 'LJ2205', 'LJ2206W', 'M1851', 'M7206', 'M7206W',
+                       'M7216NWA', 'M7255F', 'M7256WHF', 'F2081']),
+
+    # ---- 理想 RZ／RV：油墨与版纸（来源：速印机耗材型号对照表、上海政采版纸／油墨合同）----
+    ('理想', 'S-4249C', ['RZ230C', 'RZ230CN', 'RV2450', 'RV2460', 'RV2490']),
+    ('理想', 'S-4252', ['RZ230C', 'RZ230CN', 'RV2450', 'RV2460', 'RV2490']),
+    ('理想', 'S-4363V', ['RZ370C', 'RZ370CN', 'RV3660C', 'RV5690', 'RV7690']),
+    ('理想', 'S-2632V', ['MV7690', 'CV1860', 'CV1850']),
+    ('理想', 'S-4841V', ['MV7690', 'CV1860', 'CV1850']),
+    ('理想', 'S-8133C', ['SV5231C', 'SV5233C', 'SV5234C', 'SV5250C', 'SV5330C',
+                        'SV5351C', 'SV5353C', 'SV5354C', 'SV9350C',
+                        'SF5234C', 'SF5354C', 'SF9390C', 'SV9690C']),
+
+    # ---- 佳文 Cavon：油墨＋版纸（来源：油墨版纸网 C-423／C-323 适用机型）----
+    ('佳文', 'C-423', ['VC676C', 'VC686C', 'VC770C', 'VC772C', 'VC776C',
+                      'VC765T', 'VC795T']),
+    ('佳文', 'C-41GB', ['VC676C', 'VC686C', 'VC770C', 'VC772C', 'VC776C',
+                       'VC765T', 'VC795T']),
+    ('佳文', 'C-423S', ['VC676CS', 'VC686CS', 'VC772CS', 'VC776CS',
+                       'VC765TS', 'VC795TS']),
+    ('佳文', 'C-41GBS', ['VC676CS', 'VC686CS', 'VC772CS', 'VC776CS',
+                        'VC765TS', 'VC795TS']),
+    ('佳文', 'C-323', ['CN326', 'CN336', 'CN526', 'CN536', 'CN625', 'CN636']),
+    ('佳文', 'C-32GB', ['CN326', 'CN336', 'CN526', 'CN536', 'CN625', 'CN636']),
+]
+
+
+def main():
+    d = json.load(open('data.json', encoding='utf-8'))
+    data = {}
+    for b, c, ms in d['groups']:
+        data.setdefault((b, c), set()).update(x for x in ms.split(';') if x)
+
+    for b, c, ms in MORE:
+        data.setdefault((b, c), set()).update(ms)
+
+    merge_drum_toner(data)
+
+    groups = []
+    for (b, c), ms in data.items():
+        groups.append([b, c, ';'.join(sorted(ms, key=lambda x: (len(x), x)))])
+    groups.sort(key=lambda g: (g[0], g[1]))
+
+    pairs = sum(len(g[2].split(';')) for g in groups)
+    models = len({m for g in groups for m in g[2].split(';')})
+
+    d['groups'] = groups
+    json.dump(d, open('data.json', 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+
+    lines = ['\ufeff品牌,机型,耗材型号']
+    for b, c, ms in groups:
+        for m in ms.split(';'):
+            lines.append('%s,%s,%s' % (b, m, c))
+    open('printer-toner.csv', 'w', encoding='utf-8').write('\n'.join(lines))
+
+    meta = json.load(open('meta.json', encoding='utf-8'))
+    meta['version'] = d.get('version', meta.get('version'))
+    meta['groups'] = len(groups)
+    meta['pairs'] = pairs
+    meta['models'] = models
+    json.dump(meta, open('meta.json', 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+
+    print('china_more: total %d groups %d pairs %d models, version %s'
+          % (len(groups), pairs, models, meta.get('version')))
+
+
+if __name__ == '__main__':
+    main()
