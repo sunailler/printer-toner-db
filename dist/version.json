@@ -1,6 +1,6 @@
 {
-  "code": 20,
-  "name": "3.4",
+  "code": 21,
+  "name": "3.5",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "彩色耗材按颜色逐项列出型号；去除 136w/136nw 重复耗材"
+  "notes": "搜索结果首行显示打印机全称；数据库全库去重与纠错（v29）"
 }
