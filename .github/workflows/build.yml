@@ -45,6 +45,9 @@ jobs:
       - name: China market extras
         run: python build/china_more.py
 
+      - name: Missing China models patch
+        run: python build/china_model_fix.py
+
       - name: Full database audit (dedupe & fix)
         run: python build/china_audit.py
 
