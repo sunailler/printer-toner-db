@@ -1,1 +1,1 @@
-{"code":13,"name":"2.7","note":"内置相机扫码（相机页内实时识别，可拍照识别铭牌文字）；语音改为应用内收音；去掉 1688 比价","url":"https://github.com/sunailler/printer-toner-db/releases"}
+{"code":14,"name":"2.8","note":"修复桌面图标不显示（android:icon 挪到 application）；内置扫码、拍照识别铭牌、应用内语音","url":"https://github.com/sunailler/printer-toner-db/releases"}
