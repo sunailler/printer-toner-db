@@ -54,8 +54,11 @@ jobs:
       - name: Unify consumable names (category + color)
         run: python build/china_name.py
 
-      - name: JD/官网在售机型查漏补缺
+      - name: JD gap fill batch 1
         run: python build/china_jd_fix.py
+
+      - name: JD gap fill batch 2 (dot matrix / ink tank)
+        run: python build/china_jd_fix2.py
 
       - name: Commit
         run: |
