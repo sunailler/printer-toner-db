@@ -1,0 +1,36 @@
+name: rebuild-database
+
+on:
+  push:
+    paths-ignore:
+      - 'data.json'
+      - 'printer-toner.csv'
+      - 'meta.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 1 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build data.json / csv / meta.json
+        run: python build/build_db.py
+
+      - name: Commit
+        run: |
+          git config user.name  "toner-db-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data.json printer-toner.csv meta.json
+          git commit -m "chore: rebuild database" || echo "nothing to commit"
+          git push
