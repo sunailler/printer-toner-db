@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-中文市场补充层：在 build_db.py 生成的基础数据之上做实三件事
+中文市场补充层：在 build_db.py 生成的基础数据之上做四件事
 1) 把厂商纯数字零件号换成国内好认、好买的中文型号（如 理光 842128 -> MP 2014C）
 2) 补一批国内常见但出口目录里没有的机型（如 惠普 Color Laser 150a）
 3) 补速印机（数码一体印刷机）的油墨与版纸：理想 / 理光 Priport / 基士得耶 / 得宝
+4) 鼓粉分离机型合并成一条：粉盒 XXX｜硒鼓 YYY（同一机型不再出现两条）
 """
 import json, re
 
@@ -28,6 +29,21 @@ CURATED = [
     ('理光', 'MP 2014C', ['MP 2014', 'MP 2014D', 'MP 2014AD',
                          'M2700', 'M2701', 'M2702',
                          'IM 2700', 'IM 2701', 'IM 2702']),
+    # 惠普鼓粉分离常见款：18A 粉盒 + 19A 成像鼓、30A 粉盒 + 32A 成像鼓
+    ('惠普', '18A', ['LaserJet Pro M104a', 'LaserJet Pro M104w',
+                     'LaserJet Pro MFP M132a', 'LaserJet Pro MFP M132fn',
+                     'LaserJet Pro MFP M132fw', 'LaserJet Pro MFP M132nw',
+                     'LaserJet Pro MFP M132snw']),
+    ('惠普', '19A', ['LaserJet Pro M104a', 'LaserJet Pro M104w',
+                     'LaserJet Pro MFP M132a', 'LaserJet Pro MFP M132fn',
+                     'LaserJet Pro MFP M132fw', 'LaserJet Pro MFP M132nw',
+                     'LaserJet Pro MFP M132snw']),
+    ('惠普', '30A', ['LaserJet Pro M203dn', 'LaserJet Pro M203dw',
+                     'LaserJet Pro MFP M227fdn', 'LaserJet Pro MFP M227fdw',
+                     'LaserJet Pro MFP M227sdn']),
+    ('惠普', '32A', ['LaserJet Pro M203dn', 'LaserJet Pro M203dw',
+                     'LaserJet Pro MFP M227fdn', 'LaserJet Pro MFP M227fdw',
+                     'LaserJet Pro MFP M227sdn']),
 
     # ---- 速印机（数码一体印刷机）：油墨 + 版纸 ----
     # 理想 RISO（来源：理想中国官网机型页、政府采购网耗材参数页）
@@ -38,7 +54,7 @@ CURATED = [
     ('理想', 'S-6930C', ['SF5234C', 'SF5354C']),
     ('理想', 'S-8134C', ['SF9390C', 'SV9690C']),
     ('理想', 'S-8140C', ['SF9390C', 'SV9690C']),
-    # 理光 Priport / DD / DX
+    # 理光 Priport / DD / DX（来源：理光中国 DD-5451C 耗材清单、理光日本耗材页、速印机耗材对照表）
     ('理光', '黑油墨501型', ['DD5451C', 'DD5441C']),
     ('理光', 'A3版纸501型', ['DD5451C', 'DD5441C']),
     ('理光', 'DD黑油墨500', ['DD5450', 'DD5440', 'DD5550', 'DD5650']),
@@ -61,6 +77,71 @@ CURATED = [
     ('得宝', 'DP871', ['DP871', 'DP872', 'DP873']),
 ]
 
+# 鼓粉分离里的粉盒 / 硒鼓判定：先按型号前缀，个别型号单独指定
+ROLE_EXACT = {
+    ('惠普', '118A'): '粉盒', ('惠普', '132A'): '硒鼓',
+    ('惠普', '18A'): '粉盒', ('惠普', '19A'): '硒鼓',
+    ('惠普', '30A'): '粉盒', ('惠普', '32A'): '硒鼓',
+}
+
+ROLE_RULES = {
+    '兄弟': [(r'^TN', '粉盒'), (r'^DR', '硒鼓')],
+    '联想': [(r'^LT', '粉盒'), (r'^LD', '硒鼓')],
+    '京瓷': [(r'^TK', '粉盒'), (r'^DK', '硒鼓')],
+    '三星': [(r'^MLT-D', '粉盒'), (r'^MLT-R', '硒鼓')],
+    '柯尼卡美能达': [(r'^TN', '粉盒'), (r'^DR', '硒鼓')],
+    '震旦': [(r'^ADDT', '粉盒'), (r'^ADDV', '硒鼓')],
+    '奔图': [(r'^TL', '粉盒'), (r'^DL', '硒鼓')],
+    '富士施乐': [(r'^CT', '粉盒')],
+    '光电通': [(r'^T-', '粉盒'), (r'^D-', '硒鼓')],
+}
+
+
+def role_of(brand, code):
+    if not code or '｜' in code:
+        return ''
+    r = ROLE_EXACT.get((brand, code))
+    if r:
+        return r
+    for pat, role in ROLE_RULES.get(brand, []):
+        if re.match(pat, code, re.I):
+            return role
+    return ''
+
+
+def merge_drum_toner(data):
+    """鼓粉分离：同一机型只有 1 个粉盒 + 1 个硒鼓时，合并成「粉盒 X｜硒鼓 Y」一条"""
+    m2roles = {}
+    for (b, c), ms in data.items():
+        r = role_of(b, c)
+        if not r:
+            continue
+        for m in ms:
+            m2roles.setdefault((b, m), {}).setdefault(r, []).append(c)
+
+    merged = {}
+    for (b, m), roles in m2roles.items():
+        toners, drums = roles.get('粉盒', []), roles.get('硒鼓', [])
+        if len(toners) != 1 or len(drums) != 1:
+            continue
+        key = (b, '粉盒 ' + toners[0] + '｜硒鼓 ' + drums[0])
+        merged.setdefault(key, set()).add(m)
+
+    for (b, c), ms in list(merged.items()):
+        for (bb, cc), src in list(data.items()):
+            if bb != b:
+                continue
+            if role_of(b, cc) in ('粉盒', '硒鼓'):
+                hit = src & ms
+                if hit:
+                    src -= hit
+                    if not src:
+                        del data[(bb, cc)]
+
+    for key, ms in merged.items():
+        data.setdefault(key, set()).update(ms)
+    return len(merged)
+
 
 def main():
     d = json.load(open('data.json', encoding='utf-8'))
@@ -74,6 +155,8 @@ def main():
 
     for b, c, ms in CURATED:
         data.setdefault((b, c), set()).update(ms)
+
+    n_merge = merge_drum_toner(data)
 
     groups = []
     for (b, c), ms in data.items():
@@ -101,8 +184,8 @@ def main():
     json.dump(meta, open('meta.json', 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
 
-    print('china_extra: groups %d pairs %d models %d version %s'
-          % (len(groups), pairs, models, meta.get('version')))
+    print('china_extra: merged %d groups, total %d groups %d pairs %d models, version %s'
+          % (n_merge, len(groups), pairs, models, meta.get('version')))
 
 
 if __name__ == '__main__':
