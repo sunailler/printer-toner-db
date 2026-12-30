@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 第二轮中文市场补充（在 china_extra 之后跑）：
-1) 理光 M2810 系列复合机粉盒、佳能加墨式 GI-890、联想睿省 LT201／LD201
-2) 速印机补全：理想 RZ／RV 系列、佳文 Cavon（油墨＋版纸）
+1) 惠普 88A 适用机型补全，并把惠普 OEM 零件号并到国内通用叫法
+2) 理光 M2810 系列、佳能加墨式 GI-890、联想睿省 LT201／LD201
+3) 速印机补全：理想 RZ／RV 系列、佳文 Cavon（油墨＋版纸）
 """
 import json
 import os
@@ -12,6 +13,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from china_extra import merge_drum_toner  # noqa: E402
 
 MORE = [
+    # ---- 惠普 88A（CC388A）：按电商详情页适用机型补全（京东 88A 硒鼓 商品参数）----
+    ('惠普', '88A', ['M1136', 'M126a', 'M126nw', 'M128fn', 'M128fp', 'M128fw',
+                    'M1213nf', 'M1216nfh', 'M1218nfs', 'M1219nf', 'M1139',
+                    'M202n', 'M202dw', 'M226dn', 'M226dw',
+                    'P1007', 'P1008', 'P1106', 'P1108']),
+
     # ---- 理光 M 系列 A3 黑白复合机（来源：理光中国 M 2810N 产品页「耗材：碳粉 M 2810／M 2810H」）----
     ('理光', '粉盒 M2810', ['M2310N', 'M2510', 'M2810', 'M2810N', 'M 2810', 'M 2810N']),
     ('理光', '粉盒 M2810H', ['M2310N', 'M2510', 'M2810', 'M2810N', 'M 2810', 'M 2810N']),
@@ -49,6 +56,20 @@ MORE = [
     ('佳文', 'C-32GB', ['CN326', 'CN336', 'CN526', 'CN536', 'CN625', 'CN636']),
 ]
 
+HP_OEM_ALIAS = {
+    'CC388A': '88A',
+    'Q2612A': '12A',
+    'CF218A': '18A',
+    'CF230A': '30A',
+    'CF232A': '32A',
+    'W1110A': '110A',
+    'W1132A': '132A',
+    'W2080A': '118A',
+    'W2081A': '118A',
+    'W2082A': '118A',
+    'W2083A': '118A',
+}
+
 
 def main():
     d = json.load(open('data.json', encoding='utf-8'))
@@ -58,6 +79,12 @@ def main():
 
     for b, c, ms in MORE:
         data.setdefault((b, c), set()).update(ms)
+
+    # 惠普硒鼓：OEM 零件号并到国内通用叫法，避免同一耗材出现两条
+    for oem, cn in HP_OEM_ALIAS.items():
+        src = data.pop(('惠普', oem), None)
+        if src:
+            data.setdefault(('惠普', cn), set()).update(src)
 
     merge_drum_toner(data)
 
