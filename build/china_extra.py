@@ -4,7 +4,7 @@
 1) 把厂商纯数字零件号换成国内好认、好买的中文型号（如 理光 842128 -> MP 2014C）
 2) 补一批国内常见但出口目录里没有的机型（如 惠普 Color Laser 150a）
 3) 补速印机（数码一体印刷机）的油墨与版纸：理想 / 理光 Priport / 基士得耶 / 得宝
-4) 鼓粉分离机型合并成一条：粉盒 XXX｜硒鼓 YYY（同一机型不再出现两条）
+4) 鼓粉分离机型合并成一条：粉盒 XXX｜硒鼓（兄弟/联想叫鼓架）YYY，同一机型不再出现两条
 """
 import json, re
 
@@ -85,8 +85,8 @@ ROLE_EXACT = {
 }
 
 ROLE_RULES = {
-    '兄弟': [(r'^TN', '粉盒'), (r'^DR', '硒鼓')],
-    '联想': [(r'^LT', '粉盒'), (r'^LD', '硒鼓')],
+    '兄弟': [(r'^TN', '粉盒'), (r'^DR', '鼓架')],
+    '联想': [(r'^LT', '粉盒'), (r'^LD', '鼓架')],
     '京瓷': [(r'^TK', '粉盒'), (r'^DK', '硒鼓')],
     '三星': [(r'^MLT-D', '粉盒'), (r'^MLT-R', '硒鼓')],
     '柯尼卡美能达': [(r'^TN', '粉盒'), (r'^DR', '硒鼓')],
@@ -128,12 +128,13 @@ def slim(codes):
 
 
 def merge_drum_toner(data):
-    """鼓粉分离：同一机型有 1 个粉盒 + 1 个硒鼓时，合并成「粉盒 X｜硒鼓 Y」一条"""
+    """鼓粉分离：同一机型有粉盒 + 鼓组件时，合并成「粉盒 X｜硒鼓 Y」一条"""
     m2roles = {}
     for (b, c), ms in data.items():
         r = role_of(b, c)
         if not r:
             continue
+        r = '硒鼓' if r == '鼓架' else r
         for m in ms:
             m2roles.setdefault((b, m), {}).setdefault(r, []).append(c)
 
@@ -146,14 +147,15 @@ def merge_drum_toner(data):
         if not ((len(toners) <= 3 and len(drums) <= 1) or
                 (len(toners) == 1 and len(drums) <= 3)):
             continue
-        key = (b, '粉盒 ' + '/'.join(toners) + '｜硒鼓 ' + '/'.join(drums))
+        dname = '鼓架' if b in ('兄弟', '联想') else '硒鼓'
+        key = (b, '粉盒 ' + '/'.join(toners) + '｜' + dname + ' ' + '/'.join(drums))
         merged.setdefault(key, set()).add(m)
 
     for (b, c), ms in list(merged.items()):
         for (bb, cc), src in list(data.items()):
             if bb != b:
                 continue
-            if role_of(b, cc) in ('粉盒', '硒鼓'):
+            if role_of(b, cc) in ('粉盒', '硒鼓', '鼓架'):
                 hit = src & ms
                 if hit:
                     src -= hit
