@@ -1,1 +1,6 @@
-{"code":19,"name":"3.3","note":"新增「传真机」「针式机」筛选标签；内置数据 v24（惠普 436/437/438 耗材纠偏）","url":"https://github.com/sunailler/printer-toner-db/releases"}
+{
+  "code": 20,
+  "name": "3.4",
+  "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
+  "notes": "彩色耗材按颜色逐项列出型号；去除 136w/136nw 重复耗材"
+}
