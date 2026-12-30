@@ -54,6 +54,9 @@ jobs:
       - name: Unify consumable names (category + color)
         run: python build/china_name.py
 
+      - name: JD/官网在售机型查漏补缺
+        run: python build/china_jd_fix.py
+
       - name: Commit
         run: |
           git config user.name  "toner-db-bot"
