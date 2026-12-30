@@ -14,12 +14,12 @@ ADD_MODELS = [
     # 惠普 137A / 137X：M208 / M232 / M233 系列
     ('惠普', r'^粉盒 黑 W1370A\(137A\)$', 'M208dw;M232dw;M232dwc;M233sdw;M233sdnw'),
     ('惠普', r'^粉盒 黑 W1370X\(137X\)$', 'M208dw;M232dw;M232dwc;M233sdw;M233sdnw'),
-    # 惠普 166A（W1660A）：1188 系列国内机型
-    ('惠普', r'^粉盒 黑 W1660A$', '1188a;1188w;1188nw;1188pnw'),
     # 佳能 CRG-925：LBP6018 系列 / MF3010
     ('佳能', r'^粉盒 CRG-925$', 'LBP6018L;LBP6018L+;LBP6018w;LBP6020B'),
     # 兄弟 TN-1035：入门机
     ('兄弟', r'^粉盒 TN-1035$', 'HL-1218W;DCP-1618W;DCP-1619;MFC-1816;MFC-1819;MFC-1919NW;HL-1118'),
+    # 惠普 166A（W1660A）：1188 系列国内机型
+    ('惠普', r'^粉盒 黑 W1660A$', '1188a;1188w;1188nw;1188pnw'),
 ]
 
 # 需要摘掉的错挂机型（原组名 -> 机型）
@@ -41,6 +41,14 @@ NEW_GROUPS = [
                             'DCP-1619;MFC-1813;MFC-1816;MFC-1818;MFC-1819;MFC-1906;MFC-1908;MFC-1919NW'),
     ('联想', '粉盒 黑 LT100', 'M1688DW;M1688DW Pro;M1688W;M1520D;M1520W;M1520D Pro;M1520W Pro;L100;M100;M101;M102'),
     ('联想', '硒鼓 黑 LD100', 'M1688DW;M1688DW Pro;M1688W;M1520D;M1520W;M1520D Pro;M1520W Pro;L100;M100;M101;M102'),
+]
+
+# 老名字 -> 新名字（速印机油墨/版纸这类公开目录查不到的，手动补类别）
+RENAME = [
+    ('理想', 'S-7040C', '版纸 S-7040C'),
+    ('理想', 'S-7220C', '油墨 黑 S-7220C'),
+    ('理想', 'S-6930C', '油墨 黑 S-6930C'),
+    ('理想', 'S-7041C', '版纸 S-7041C'),
 ]
 
 def main():
@@ -93,6 +101,12 @@ def main():
             if new:
                 g[2] = ';'.join(cur + new)
                 stat['补机型'] += len(new)
+
+    for brand, old, new in RENAME:
+        for g in gs:
+            if g[0] == brand and g[1] == old:
+                g[1] = new
+                stat['改名'] += 1
 
     if stat:
         d['version'] = int(d.get('version', 0)) + 1
