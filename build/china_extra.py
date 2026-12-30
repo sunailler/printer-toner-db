@@ -109,8 +109,26 @@ def role_of(brand, code):
     return ''
 
 
+def slim(codes):
+    """去重：TN-2325 与 TN-2385 都包含在 TN-2325/TN-2385 里时，只留合并的那一个"""
+    codes = sorted(set(codes), key=lambda x: (len(x), x))
+    keep = []
+    for c in codes:
+        toks = set(t.strip() for t in c.split('/') if t.strip())
+        covered = False
+        for k in keep:
+            if toks <= set(t.strip() for t in k.split('/') if t.strip()):
+                covered = True
+                break
+        if not covered:
+            keep = [k for k in keep
+                    if not (set(t.strip() for t in k.split('/') if t.strip()) <= toks)]
+            keep.append(c)
+    return keep
+
+
 def merge_drum_toner(data):
-    """鼓粉分离：同一机型只有 1 个粉盒 + 1 个硒鼓时，合并成「粉盒 X｜硒鼓 Y」一条"""
+    """鼓粉分离：同一机型有 1 个粉盒 + 1 个硒鼓时，合并成「粉盒 X｜硒鼓 Y」一条"""
     m2roles = {}
     for (b, c), ms in data.items():
         r = role_of(b, c)
@@ -121,10 +139,14 @@ def merge_drum_toner(data):
 
     merged = {}
     for (b, m), roles in m2roles.items():
-        toners, drums = roles.get('粉盒', []), roles.get('硒鼓', [])
-        if len(toners) != 1 or len(drums) != 1:
+        toners = slim([c for c in roles.get('粉盒', []) if '+' not in c])
+        drums = slim(roles.get('硒鼓', []))
+        if not toners or not drums:
             continue
-        key = (b, '粉盒 ' + toners[0] + '｜硒鼓 ' + drums[0])
+        if not ((len(toners) <= 3 and len(drums) <= 1) or
+                (len(toners) == 1 and len(drums) <= 3)):
+            continue
+        key = (b, '粉盒 ' + '/'.join(toners) + '｜硒鼓 ' + '/'.join(drums))
         merged.setdefault(key, set()).add(m)
 
     for (b, c), ms in list(merged.items()):
