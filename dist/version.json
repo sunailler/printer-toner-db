@@ -1,6 +1,1 @@
-{
-  "code": 26,
-  "name": "4.0",
-  "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "应用内更新：多个镜像源自动换源下载 + 直接拉起安装；清单可导出 Excel 发微信"
-}
+__VERSION_JSON__
