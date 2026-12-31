@@ -84,6 +84,9 @@ jobs:
       - name: HP 218A/219A/222A naming
         run: python build/china_hp_222a.py
 
+      - name: Pantum PD-206 only (M6506 series)
+        run: python build/china_pantum_pd206.py
+
       - name: Sync meta.json with data.json
         run: python build/meta_sync.py
 
