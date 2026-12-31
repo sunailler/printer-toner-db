@@ -1,6 +1,6 @@
 {
-  "code": 28,
-  "name": "4.2",
+  "code": 29,
+  "name": "4.3",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "更新过程有进度条：数据更新显示已下载大小与百分比，安装包下载显示当前下载源与进度，失败/完成都有明确提示"
+  "notes": "数据更新与 App 更新彻底分开：两条独立状态条各自显示进度与结果，App 更新单独检查、单独下载"
 }
