@@ -82,8 +82,18 @@ jobs:
           else
             echo "拉取 APK：$APK_URL"
             rm -f dist/toner.apk
-            curl -fL --retry 3 --max-time 600 -A "Mozilla/5.0" "$APK_URL" -o dist/toner.apk || true
-            if head -c 2 dist/toner.apk | grep -q 'PK' && [ "$(wc -c < dist/toner.apk)" -gt 1000000 ]; then
+            for i in 1 2 3; do
+              echo "--- 第 $i 次尝试"
+              curl -fsSL --http1.1 --retry 4 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 600 \
+                -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -e "https://www.doubao.com/" \
+                "$APK_URL" -o dist/toner.apk -D dist/dl_headers.txt || true
+              head -6 dist/dl_headers.txt 2>/dev/null || true
+              if [ -s dist/toner.apk ] && [ "$(head -c 2 dist/toner.apk)" = "PK" ] && [ "$(wc -c < dist/toner.apk)" -gt 1000000 ]; then break; fi
+              rm -f dist/toner.apk
+              sleep 10
+            done
+            rm -f dist/dl_headers.txt
+            if [ -s dist/toner.apk ] && [ "$(head -c 2 dist/toner.apk)" = "PK" ] && [ "$(wc -c < dist/toner.apk)" -gt 1000000 ]; then
               echo "$APK_URL" > dist/apk.source
               echo "APK 已就位：$(wc -c < dist/toner.apk) 字节"
             else
