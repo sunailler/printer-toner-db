@@ -63,6 +63,9 @@ jobs:
       - name: JD gap fill batch 3 (Toshiba A3 / Pantum color)
         run: python build/china_jd_fix3.py
 
+      - name: Sync meta.json with data.json
+        run: python build/meta_sync.py
+
       - name: Commit
         run: |
           git config user.name  "toner-db-bot"
