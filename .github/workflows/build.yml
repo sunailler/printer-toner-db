@@ -66,6 +66,9 @@ jobs:
       - name: HP 118A color split (W2080A-W2083A)
         run: python build/china_hp_118a.py
 
+      - name: HP 57A drum merge
+        run: python build/china_hp_57a.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
