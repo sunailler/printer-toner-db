@@ -70,10 +70,10 @@ jobs:
         run: python build/meta_sync.py
 
       - name: Sync APK for in-app update
-        env:
-          APK_URL: "https://aka.doubaocdn.com/s/WTHgMYbCw1"
         run: |
           mkdir -p dist
+          APK_URL="$(tr -d '\r\n' < dist/apk.url)"
+          if [ -z "$APK_URL" ]; then echo "dist/apk.url 为空，跳过"; exit 0; fi
           if [ -s dist/toner.apk ] && [ "$(cat dist/apk.source 2>/dev/null)" = "$APK_URL" ]; then
             echo "dist/toner.apk 已是该来源，跳过"
           else
@@ -95,5 +95,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data.json printer-toner.csv meta.json
           if [ -s dist/toner.apk ]; then git add dist/toner.apk dist/apk.source; fi
+          git add dist/apk.url dist/version.json
           git commit -m "chore: rebuild database" || echo "nothing to commit"
           git push
