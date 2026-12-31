@@ -1,1 +1,6 @@
-__VERSION_JSON__
+{
+  "code": 27,
+  "name": "4.1",
+  "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
+  "notes": "搜索结果与详情页新增机型属性标签（激光/喷墨、黑白/彩色、A3/A4、单功能/一体机/复合机）+ 机型简介 + 厂商官网驱动下载入口"
+}
