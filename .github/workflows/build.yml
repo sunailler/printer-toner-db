@@ -63,6 +63,9 @@ jobs:
       - name: JD gap fill batch 3 (Toshiba A3 / Pantum color)
         run: python build/china_jd_fix3.py
 
+      - name: HP 118A color split (W2080A-W2083A)
+        run: python build/china_hp_118a.py
+
       - name: Sync meta.json with data.json
         run: python build/meta_sync.py
 
