@@ -20,6 +20,12 @@ RENAME = [
 ]
 
 
+def norm_hp(m):
+    """「MFP 438n」这种出口目录写法归一成「M438n」。"""
+    mm = re.match(r"^MFP (\d{3}\w*)$", m)
+    return "M" + mm.group(1) if mm else m
+
+
 def main():
     with open(PATH, encoding="utf-8") as f:
         d = json.load(f)
@@ -46,6 +52,9 @@ def main():
                         ren_hit += 1
                         break
             key = (b, name)
+
+        if b == "惠普" and DRUM_PAT.search(c):
+            models = [norm_hp(m) for m in models]
 
         if key in merged:
             for m in models:
