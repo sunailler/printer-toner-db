@@ -1,6 +1,6 @@
 {
-  "code": 25,
-  "name": "3.9",
+  "code": 26,
+  "name": "4.0",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "清单可导出 Excel（.xlsx）直接分享到微信；顶部与页脚显示版本号；数据源改为 GitHub raw 优先"
+  "notes": "应用内更新：多个镜像源自动换源下载 + 直接拉起安装；清单可导出 Excel 发微信"
 }
