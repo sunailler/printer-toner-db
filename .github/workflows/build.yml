@@ -81,6 +81,9 @@ jobs:
       - name: HP 12A = Canon 303 merge
         run: python build/china_canon303.py
 
+      - name: HP 218A/219A/222A naming
+        run: python build/china_hp_222a.py
+
       - name: Sync meta.json with data.json
         run: python build/meta_sync.py
 
