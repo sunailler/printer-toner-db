@@ -1,6 +1,6 @@
 {
-  "code": 24,
-  "name": "3.8",
+  "code": 25,
+  "name": "3.9",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "顶部与页脚显示 App 版本号；关键词高亮不再切断型号（NS 1005w 正常）；内置数据 v75"
+  "notes": "清单可导出 Excel（.xlsx）直接分享到微信；顶部与页脚显示版本号；数据源改为 GitHub raw 优先"
 }
