@@ -1,6 +1,6 @@
 {
-  "code": 29,
-  "name": "4.3",
+  "code": 30,
+  "name": "4.4",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "数据更新与 App 更新彻底分开：两条独立状态条各自显示进度与结果，App 更新单独检查、单独下载"
+  "notes": "驱动下载直达该机型驱动页（官网能按机型查的走官网，其余走打印机驱动网机型页，另留厂商官网入口）；数据更新与 App 更新分两条独立进度条"
 }
