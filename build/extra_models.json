@@ -12,11 +12,11 @@
   ["兄弟", "墨水 青 BTD100C", "DCP-T537DW;DCP-T536DW;DCP-T430W;DCP-T435W;DCP-T436W;DCP-T730DW;DCP-T735DW;DCP-T830DW;DCP-T835DW;MFC-T930DW"],
   ["兄弟", "墨水 品红 BTD100M", "DCP-T537DW;DCP-T536DW;DCP-T430W;DCP-T435W;DCP-T436W;DCP-T730DW;DCP-T735DW;DCP-T830DW;DCP-T835DW;MFC-T930DW"],
   ["兄弟", "墨水 黄 BTD100Y", "DCP-T537DW;DCP-T536DW;DCP-T430W;DCP-T435W;DCP-T436W;DCP-T730DW;DCP-T735DW;DCP-T830DW;DCP-T835DW;MFC-T930DW"],
-  ["惠普", "墨水 黑 GT53BK", "Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
-  ["惠普", "墨水 青 GT52C", "Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
-  ["惠普", "墨水 品红 GT52M", "Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
-  ["惠普", "墨水 黄 GT52Y", "Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
-  ["惠普", "墨水 黑 GT53XL（135ml 大容量；510 系列国行）", "Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
+  ["惠普", "墨水 黑 GT53BK", "Smart Tank 598;Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
+  ["惠普", "墨水 青 GT52C", "Smart Tank 598;Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
+  ["惠普", "墨水 品红 GT52M", "Smart Tank 598;Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
+  ["惠普", "墨水 黄 GT52Y", "Smart Tank 598;Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
+  ["惠普", "墨水 黑 GT53XL（135ml 大容量）", "Smart Tank 598;Smart Tank 510;Smart Tank 511;Smart Tank 518;Smart Tank 519"],
   ["惠普", "墨水 青 1VU26A", "Smart Tank 5100;Smart Tank 5105;Smart Tank 517;Tank 5100"],
   ["惠普", "墨水 品红 1VU27A", "Smart Tank 5100;Smart Tank 5105;Smart Tank 517;Tank 5100"],
   ["惠普", "墨水 黄 1VU28A", "Smart Tank 5100;Smart Tank 5105;Smart Tank 517;Tank 5100"],
@@ -24,5 +24,8 @@
   ["奔图", "粉盒 黑 TO-4203H", "D1 Pro;D1 max;D1;M4243ADW;BM4243ADW;BM4203DW;BM4303ADW"],
   ["奔图", "粉盒 黑 TO-4203X", "D1 Pro;D1 max;D1;M4243ADW;BM4243ADW;BM4203DW;BM4303ADW"],
   ["奔图", "粉盒 黑 TO-4203U", "D1 Pro;D1 max;D1;M4243ADW;BM4243ADW;BM4203DW;BM4303ADW"],
-  ["奔图", "硒鼓 黑 DO-4203（商家也标 DL-4203）", "D1 Pro;D1 max;D1;M4243ADW;BM4243ADW;BM4203DW;BM4303ADW"]
+  ["奔图", "硒鼓 黑 DO-4203（商家也标 DL-4203）", "D1 Pro;D1 max;D1;M4243ADW;BM4243ADW;BM4203DW;BM4303ADW"],
+  ["奔图", "粉盒 黑 TL-466", "M6766DW;M6766DW Plus;M7166DW Plus"],
+  ["奔图", "粉盒 黑 TL-466H", "M6766DW;M6766DW Plus;M7166DW Plus"],
+  ["奔图", "硒鼓 黑 DL-466", "M6766DW;M6766DW Plus;M7166DW Plus"]
 ]
