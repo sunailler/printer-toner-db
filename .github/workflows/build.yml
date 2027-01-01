@@ -36,9 +36,6 @@ jobs:
       - name: Panasonic fax ribbons
         run: python build/china_panasonic.py
 
-      - name: Panasonic KX-FP7009/7006 ribbon
-        run: python build/china_panasonic_7009.py
-
       - name: Epson dot-matrix ribbons
         run: python build/china_epson_dot.py
 
@@ -56,6 +53,12 @@ jobs:
 
       - name: Unify consumable names (category + color)
         run: python build/china_name.py
+
+      - name: Panasonic KX-FP7009/7006 ribbon
+        run: python build/china_panasonic_7009.py
+
+      - name: Brother FAX-2890/2990 toner & drum
+        run: python build/china_brother_fax2890.py
 
       - name: JD gap fill batch 1
         run: python build/china_jd_fix.py
