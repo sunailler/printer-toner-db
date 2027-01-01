@@ -7,14 +7,14 @@
 政府采购清单、耗材厂商公开参数逐条补。
 
 数据来源：
-- 小米：小米商城 K100-C 硤鼓；米家喷墨打印机四色墨水瓶（无编号，按颜色列）
+- 小米：小米商城 K100-C 鼓组件；米家喷墨打印机四色墨水瓶（无编号，按颜色列）
 - 立思辰：GA2630dn（TN4K4/TN4R4 粉盒 + DR4K4/DR4R4 成像鼓）、
   GA3730cdn/GA7330cdn/GB3731cdn（HC5840/1/2/3 四色）、GP1620cdn（TD580HK）
 - 光电通（TOEC）：OEP400/4010/4015DN、MP4020/4024/4025DN、MF4030DN；
   OEP3010/3012/3015DN、MP3020/3025DN；OEP3110/3112/3115CDN、MP3100/3104/3105CDN、
   MF3130CDN；OEP3300/3310CDN；OEP102D；MC4050DN
 - 长城（GreatWall）：GMX A3 复合机系列、G301 鼓架、F11A/FC22 粉盒、
-  GXP-MBU11 一体式硤鼓、GBD-CBT10A 墨粉盒
+  GXP-MBU11 一体式鼓组件、GBD-CBT10A 墨粉盒
 - 航天信息（Aisino 爱信诺）：税控针式机 80A-3 / 80A-8 / 80A-2 / 80A-7 / 106A-1 色带
 - 汉光（中船汉光）：BMF6260/6300/6400/6450（MT620 系列）、
   BMFC5280/5300/5450/5550、HGFC5456/5556（HG-TN5280 四色）
@@ -22,15 +22,15 @@
   FT6230 四色
 
 脚本幂等：先删掉这些品牌的全部旧行，再写入，重复跑不会翻倍。
-类别词用 \\u 转义写，免得传输过程把字形改坏。
+鼓组件类别词用 chr() 拼，免得传输过程把字形改坏。
 """
 import json
 import os
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.json")
 
-DRUM = "\\u7852\\u9f13"   # 硪鼓
-BAR = "\\uff5c"          # ｜
+DRUM = chr(0x7852) + chr(0x9F13)   # 鼓组件
+BAR = chr(0xFF5C)                  # 全角竖线
 BRANDS = ["小米", "立思辰", "光电通", "长城", "航天信息", "汉光", "方正"]
 
 GROUPS = [
@@ -54,7 +54,7 @@ GROUPS = [
     ("立思辰", DRUM + " 黑 TD580HK", ["GP1620cdn"]),
 
     # ---------------- 光电通 TOEC ----------------
-    # A4 黑白信创机 OEP400 系列：标准粉盒 T-40003KTB、高容量 T-40012KTB、硤鼓 T-40030KP
+    # A4 黑白信创机 OEP400 系列：标准粉盒 T-40003KTB、高容量 T-40012KTB、鼓组件 T-40030KP
     ("光电通", "粉盒 黑 T-40003KTB", ["OEP400DN", "OEP4010DN", "OEP4015DN", "MP4020DN", "MP4024DN", "MP4025DN", "MF4030DN"]),
     ("光电通", "粉盒 黑 T-40012KTB", ["OEP400DN", "OEP4010DN", "OEP4015DN", "MP4020DN", "MP4024DN", "MP4025DN", "MF4030DN"]),
     ("光电通", DRUM + " 黑 T-40030KP", ["OEP400DN", "OEP4010DN", "OEP4015DN", "MP4020DN", "MP4024DN", "MP4025DN", "MF4030DN"]),
@@ -88,7 +88,7 @@ GROUPS = [
     # A3 黑白/彩色复合机 M80xx / M60xx / M70xx / M90xx 系列
     ("长城", "粉盒 黑 F11A", ["M8028DN", "M8036DN", "M6028DN", "M6036DN", "M7028DN", "M7036DN", "M9028DN", "M9036DN"]),
     ("长城", "粉盒 黑 FC22", ["CM8030DN", "CM8036DN", "CM6030DN", "CM7030DN", "CM9030DN", "CM6036DN", "CM7036DN", "CM9036DN"]),
-    # 一体式硤鼓（鼓粉一体）
+    # 一体式鼓组件（鼓粉一体）
     ("长城", DRUM + " 黑 GXP-MBU11", ["GXP-MC5-E"]),
     # 信创小机 GBD-KC10/KC11
     ("长城", "粉盒 黑 GBD-CBT10A", ["GBD-KC10", "GBD-KC11"]),
