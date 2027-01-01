@@ -1,6 +1,6 @@
 {
-  "code": 36,
-  "name": "4.10",
+  "code": 37,
+  "name": "4.11",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "华为打印机全系入库：毕昇 X1 / X1 Pro / X1 Max 与 PixLab X1（粉盒 F-1500 + 硒鼓 X-15000）、办公线 B5 / P5（F-1500BZ + X-15000BZ）、PixLab V1 四色臻彩墨水（黑 114ml、青/品红/黄 50ml）。另外没有型号数字、只用中文名的多色耗材（如华为臻彩墨水）也能合成一张四色卡了。"
+  "notes": "国产打印机第二批入库：小米（K100-C）、立思辰（GA2630dn / GA3730cdn / GP1620cdn）、光电通 TOEC（OEP400 / OEP3300 / OEP3110 / OEP102D / MC4050）、长城（GMX 系列 / G301 / F11A）、航天信息针式机色带、汉光（BMF / BMFC）、方正（FT3230S / FT6225C / FT6230）。另外在机型框直接打品牌名（如光电通、立思辰、小米）现在能列出该品牌的全部耗材，不再白搜；长城、方正的复印机也会标成 A3 复合机了。"
 }
