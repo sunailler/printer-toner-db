@@ -78,6 +78,9 @@ jobs:
       - name: HP drum units for split-cartridge & A3 MFP
         run: python build/china_hp_drum.py
 
+      - name: HP 132A imaging drum (Color Laser 150/178/179)
+        run: python build/china_hp_132a.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
