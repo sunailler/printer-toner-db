@@ -81,6 +81,9 @@ jobs:
       - name: HP 132A imaging drum (Color Laser 150/178/179)
         run: python build/china_hp_132a.py
 
+      - name: HP 116A/117A/118A/119A keep China set only
+        run: python build/china_hp_179_region.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
