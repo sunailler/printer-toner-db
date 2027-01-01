@@ -17,7 +17,14 @@
   M7605DW/M7625DWA/M7626DNA/M7628DNA/M7685DXF/M7686DXF
   注意：老款 M7400 / M7450F / LJ2400 走 LT2441 + LD2441，不要混进来。
 
-四、柯美（柯尼卡美能达）国行 A3 复合机
+四、联想 LT230SH / LD230S 平台（LJ2310N / LJ2320DN / M7365DNA 等，鼓粉分离）
+  粉盒 LT230SH（2,200 页）、硒鼓 LD230S（10,000 页）
+  依据：至像（联想打印）官网 Z26-LJ2320DN 商品页「零售硒鼓 LD230S/10000 页、
+  零售墨粉 LT230SH/2200 页」；至像官网 LD230S 商品页写明「适用于 LJ23X、M73X 系列」；
+  黑龙江省政采 LD230S 商品页列「适用 LJ2310N/LJ2320DN/M7365DNA」。
+  M7360DNW 为该平台同系机型（LT230SH 通用款标注 M7360 系列）。
+
+五、柯美（柯尼卡美能达）国行 A3 复合机
   · bizhub 7321i / 227i / 247i：粉盒 TN-119（5,500 页）、TN-119H（11,000 页）；
     鼓组件 DR-114（60,000 页，中央国家机关政府采购中心商品页写明适用 bizhub 7321i、227i）
   · bizhub 227 / 287 / 367：粉盒 TN-323（23,000 页）、鼓组件 DR-312（A7Y00RD，80,000 页）
@@ -46,6 +53,8 @@ LENOVO_2451 = ["LJ2400 Pro", "M7400 Pro", "M7450F Pro", "LJ2405", "LJ2405D", "LJ
                "M7655DHF", "M7675DXF", "M7400W", "M7405DW", "M7605DW", "M7625DWA",
                "M7626DNA", "M7628DNA", "M7685DXF", "M7686DXF"]
 
+LENOVO_230 = ["LJ2310N", "LJ2320DN", "M7360DNW", "M7365DNA"]
+
 KM_SMALL = ["bizhub 7321i", "bizhub 227i", "bizhub 247i"]
 KM_227 = ["bizhub 227", "bizhub 287", "bizhub 367"]
 KM_C7222 = ["bizhub C7222", "bizhub C7226"]
@@ -61,6 +70,8 @@ TARGETS = [
     ("兄弟", "TN-2520", "粉盒 TN-2520", L2500_FAMILY),
     ("兄弟", "DR-2520", "硒鼓 DR-2520", L2500_FAMILY),
     ("联想", "LT2451", "粉盒 LT2451｜鼓架 LD2451", LENOVO_2451),
+    ("联想", "LT230SH", "粉盒 LT230SH", LENOVO_230),
+    ("联想", "LD230S", "鼓架 LD230S", LENOVO_230),
     ("柯尼卡美能达", "TN-119H", "粉盒 黑 TN-119H", KM_SMALL),
     ("柯尼卡美能达", "TN-119", "粉盒 黑 TN-119", KM_SMALL),
     ("柯尼卡美能达", "DR-114", "硒鼓 黑 DR-114", KM_SMALL),
@@ -147,7 +158,7 @@ def main():
     print("cn vendor fix: created=%d added=%d rewritten=%d deleted=%d groups=%d"
           % (created, added, rewritten, deleted, len(G)))
     for g in G:
-        if g[0] == "联想" and "2451" in g[1]:
+        if g[0] == "联想" and ("2451" in g[1] or "230" in g[1]):
             print("  %s | %s" % (g[1], g[2]))
         if g[0] == "兄弟" and ("2520" in g[1] or "2215" in g[1] or "2225" in g[1] or "2250" in g[1]):
             print("  %s | %s" % (g[1], g[2]))
