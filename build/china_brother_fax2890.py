@@ -34,6 +34,20 @@
   同时修正原库里 TN-328、DR-316 的机型表（原把 C308/C368/C258 这类 TN-324/DR-313 平台混进来了），
   并清掉几条重复条目。
 
+六、联想至像 CM7310 彩色激光平台（CM7310DNW 与 CM7310DNW Pro 是两代耗材，不能混）
+  · CM7310DNW / CM7810DXF：粉盒 LT7310K（1,400 页）、LT7310C/M/Y（1,300 页）；
+    高容 LT7310KH（3,000 页）、LT7310CH/MH/YH（2,300 页）；
+    鼓架 LD7310K / LD7310CMY（均 18,000 页，四鼓套装 LD7310）
+    依据：至像官网 LD7310K（商品码 43003097）「18,000 页，适用 CM7310DNW、CM7810DXF」；
+    LD7310 四鼓套装（43003095）「四鼓均 18,000 页，LD7310K*1 + LD7310CMY*3」；
+    陕西省政府采购网 LT7310C 商品标题「约 1,300 页，适用 CM7310DNW、CM7810DXF」。
+  · CM7310DNW Pro / CM7810DXF Pro / CS2610DNW：粉盒 LT2610K（1,500 页）、
+    LT2610CMY（1,200 页）；高容 LT2610KH（3,000 页）、LT2610CMYH（2,300 页）；
+    鼓架 LD2610（20,000 页）
+    依据：至像官网 LT2610K（43003511）「1,500 页，适用 CM7310DNW Pro/CM7810DXF Pro/CS2610DNW」；
+    CM7310DNW Pro 商品页（48002909）「零售硒鼓 LD2610/20,000 页；LT2610K:1,500 页、
+    LT2610CMY:1,200 页、LT2610KH:3,000 页、LT2610CMYH:2,300 页」。
+
 幂等：机型已在组里就跳过；组不存在才新建；机型表按整份重写。
 """
 import json
@@ -55,6 +69,9 @@ LENOVO_2451 = ["LJ2400 Pro", "M7400 Pro", "M7450F Pro", "LJ2405", "LJ2405D", "LJ
 
 LENOVO_230 = ["LJ2310N", "LJ2320DN", "M7360DNW", "M7365DNA"]
 
+LENOVO_7310 = ["CM7310DNW", "CM7810DXF"]
+LENOVO_2610 = ["CM7310DNW Pro", "CM7810DXF Pro", "CS2610DNW"]
+
 KM_SMALL = ["bizhub 7321i", "bizhub 227i", "bizhub 247i"]
 KM_227 = ["bizhub 227", "bizhub 287", "bizhub 367"]
 KM_C7222 = ["bizhub C7222", "bizhub C7226"]
@@ -72,6 +89,21 @@ TARGETS = [
     ("联想", "LT2451", "粉盒 LT2451｜鼓架 LD2451", LENOVO_2451),
     ("联想", "LT230SH", "粉盒 LT230SH", LENOVO_230),
     ("联想", "LD230S", "鼓架 LD230S", LENOVO_230),
+    ("联想", "LT7310KH", "粉盒 黑 LT7310KH", LENOVO_7310),
+    ("联想", "LT7310CH", "粉盒 青 LT7310CH", LENOVO_7310),
+    ("联想", "LT7310MH", "粉盒 品红 LT7310MH", LENOVO_7310),
+    ("联想", "LT7310YH", "粉盒 黄 LT7310YH", LENOVO_7310),
+    ("联想", "LT7310K", "粉盒 黑 LT7310K", LENOVO_7310),
+    ("联想", "LT7310C", "粉盒 青 LT7310C", LENOVO_7310),
+    ("联想", "LT7310M", "粉盒 品红 LT7310M", LENOVO_7310),
+    ("联想", "LT7310Y", "粉盒 黄 LT7310Y", LENOVO_7310),
+    ("联想", "LD7310CMY", "鼓架 彩 LD7310CMY", LENOVO_7310),
+    ("联想", "LD7310K", "鼓架 黑 LD7310K", LENOVO_7310),
+    ("联想", "LT2610KH", "粉盒 黑 LT2610KH", LENOVO_2610),
+    ("联想", "LT2610CMYH", "粉盒 彩 LT2610CMYH", LENOVO_2610),
+    ("联想", "LT2610K", "粉盒 黑 LT2610K", LENOVO_2610),
+    ("联想", "LT2610CMY", "粉盒 彩 LT2610CMY", LENOVO_2610),
+    ("联想", "LD2610", "鼓架 LD2610", LENOVO_2610),
     ("柯尼卡美能达", "TN-119H", "粉盒 黑 TN-119H", KM_SMALL),
     ("柯尼卡美能达", "TN-119", "粉盒 黑 TN-119", KM_SMALL),
     ("柯尼卡美能达", "DR-114", "硒鼓 黑 DR-114", KM_SMALL),
@@ -158,7 +190,8 @@ def main():
     print("cn vendor fix: created=%d added=%d rewritten=%d deleted=%d groups=%d"
           % (created, added, rewritten, deleted, len(G)))
     for g in G:
-        if g[0] == "联想" and ("2451" in g[1] or "230" in g[1]):
+        if g[0] == "联想" and ("2451" in g[1] or "230" in g[1]
+                                        or "7310" in g[1] or "2610" in g[1]):
             print("  %s | %s" % (g[1], g[2]))
         if g[0] == "兄弟" and ("2520" in g[1] or "2215" in g[1] or "2225" in g[1] or "2250" in g[1]):
             print("  %s | %s" % (g[1], g[2]))
