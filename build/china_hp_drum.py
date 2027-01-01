@@ -166,15 +166,29 @@ def main():
     FIX = {"72430dn": "E72430dn", "77422": "E77422", "77428": "E77428",
            "77822": "E77822", "77825": "E77825", "78323dn": "E78323dn",
            "78330dn": "E78330dn", "78325": "E78325",
-           "73140dn": "E73140dn", "E72530dnMFP": "E72530dn MFP", "E72425Z": "E72425z"}
+           "73140dn": "E73140dn", "E72530dnMFP": "E72530dn MFP", "E72425Z": "E72425z",
+           # 同一台复合机在源目录里有多种写法（带不带 MFP、Managed），统一成一种，免得一行变三行
+           "E72525dn MFP": "MFP E72525dn", "E72530dn MFP": "MFP E72530dn",
+           "E72530z MFP": "MFP E72530z", "E72535dn MFP": "MFP E72535dn",
+           "E72535z MFP": "MFP E72535z", "Managed MFP E72525dn": "MFP E72525dn",
+           "Managed MFP E73130dn": "MFP E73130dn",
+           "M72625dn": "MFP M72625dn", "M72630dn": "MFP M72630dn",
+           "E72425dn": "MFP E72425dn", "E72425dv": "MFP E72425dv", "E72425a": "MFP E72425a",
+           "E72430dn": "MFP E72430dn", "E72525dn": "MFP E72525dn", "E72525z": "MFP E72525z",
+           "E72530dn": "MFP E72530dn", "E72530z": "MFP E72530z",
+           "E72535dn": "MFP E72535dn", "E72535z": "MFP E72535z",
+           "E73130dn": "MFP E73130dn", "E73135dn": "MFP E73135dn", "E73140dn": "MFP E73140dn",
+           "E73130z": "MFP E73130z", "E73135z": "MFP E73135z", "E73140z": "MFP E73140z",
+           "E87640": "MFP E87640", "E87650": "MFP E87650", "E87660": "MFP E87660",
+           "Managed CLJ MFP E87640": "MFP E87640"}
     for g in G:
         if g[0] != BRAND:
             continue
         models = []
         for m in msplit(g[2]):
-            m = m.split("+")[0].strip()
+            m = m.split("+")[0].strip()          # 「M227sdn+HP LaserJet Pro M203d」这类拼接去掉尾巴
             if "Canon" in m or "i-SENSYS" in m or "imageCLASS" in m:
-                continue
+                continue                          # 惠普条目里混进来的佳能机型
             m = m.replace("Managed CLJ MEP", "Managed CLJ MFP")
             m = FIX.get(m, m)
             models.append(m)
