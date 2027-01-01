@@ -117,6 +117,9 @@ jobs:
       - name: Domestic brands batch 2 (Xiaomi / Lanxum / TOEC / GreatWall / Aisino / HG / Founder)
         run: python build/china_domestic_cn.py
 
+      - name: Speed duplicator & OKI/HP 364-920 audit fix
+        run: python build/china_speed_duplicator.py
+
       - name: Sync meta.json with data.json
         run: python build/meta_sync.py
 
