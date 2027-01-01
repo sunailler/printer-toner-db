@@ -69,6 +69,9 @@ jobs:
       - name: HP 57A drum merge
         run: python build/china_hp_57a.py
 
+      - name: HP 333A/333X keep 1333A/1333X alias
+        run: python build/china_hp_333a.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
