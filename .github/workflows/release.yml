@@ -3,7 +3,7 @@ name: publish-release
 # 通过提交 dist/release.json 来发版：
 #   1) 自动在对应提交上打 tag
 #   2) 建 GitHub Release，正文取 release.json 的 body
-#   3) 把 dist/toner.apk 作为附件上传（附件名取 asset_name）
+#   3) 把 dist/toner.apk 作为附件上传（附件名取 asset_name，建议纯英文，GitHub 会剥离中文）
 on:
   push:
     paths:
@@ -35,7 +35,10 @@ jobs:
           ls -l "$APK"
           cp "$APK" "/tmp/$ASSET"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "release $TAG 已存在 → 覆盖附件并更新说明"
+            echo "release $TAG 已存在 → 清掉旧附件、覆盖附件并更新说明"
+            for a in $(gh release view "$TAG" --json assets -q '.assets[].name'); do
+              if [ "$a" != "$ASSET" ]; then gh release delete-asset "$TAG" "$a" -y || true; fi
+            done
             gh release upload "$TAG" "/tmp/$ASSET" --clobber
             gh release edit "$TAG" --title "$NAME" --notes-file /tmp/notes.md
           else
