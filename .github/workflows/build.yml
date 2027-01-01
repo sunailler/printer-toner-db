@@ -72,6 +72,9 @@ jobs:
       - name: HP 333A/333X keep 1333A/1333X alias
         run: python build/china_hp_333a.py
 
+      - name: HP M404/M428 region merge
+        run: python build/china_hp_m404.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
