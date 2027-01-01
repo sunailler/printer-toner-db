@@ -1,6 +1,6 @@
 {
-  "code": 38,
-  "name": "4.12",
+  "code": 39,
+  "name": "4.13",
   "url": "https://github.com/sunailler/printer-toner-db/releases/latest",
-  "notes": "库存改了：数量和警戒值都能直接点开填数字，不用一下一下点加减；减数量和开关弹窗也不再整页重绘，连着点不卡了。"
+  "notes": "库存修好了：单条库存可以删；信息缺失的残记录不再显示成 undefined，会标成「耗材未记录」并可直接删；连点 ＋/− 现在一次只加一口，不会再跳两格。"
 }
