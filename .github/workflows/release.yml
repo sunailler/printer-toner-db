@@ -1,0 +1,44 @@
+name: publish-release
+
+# 通过提交 dist/release.json 来发版：
+#   1) 自动在对应提交上打 tag
+#   2) 建 GitHub Release，正文取 release.json 的 body
+#   3) 把 dist/toner.apk 作为附件上传（附件名取 asset_name）
+on:
+  push:
+    paths:
+      - 'dist/release.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG=$(python3 -c "import json;print(json.load(open('dist/release.json'))['tag'])")
+          NAME=$(python3 -c "import json;print(json.load(open('dist/release.json'))['name'])")
+          APK=$(python3 -c "import json;print(json.load(open('dist/release.json')).get('asset','dist/toner.apk'))")
+          ASSET=$(python3 -c "import json;print(json.load(open('dist/release.json')).get('asset_name','toner.apk'))")
+          python3 -c "import json,io;io.open('/tmp/notes.md','w',encoding='utf-8').write(json.load(open('dist/release.json'))['body'])"
+          echo "tag=$TAG name=$NAME apk=$APK asset=$ASSET sha=$GITHUB_SHA"
+          ls -l "$APK"
+          cp "$APK" "/tmp/$ASSET"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG 已存在 → 覆盖附件并更新说明"
+            gh release upload "$TAG" "/tmp/$ASSET" --clobber
+            gh release edit "$TAG" --title "$NAME" --notes-file /tmp/notes.md
+          else
+            gh release create "$TAG" "/tmp/$ASSET" --title "$NAME" --notes-file /tmp/notes.md --target "$GITHUB_SHA"
+          fi
+          gh release view "$TAG" --json tagName,name,url,assets
