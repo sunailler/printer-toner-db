@@ -36,6 +36,9 @@ jobs:
       - name: Panasonic fax ribbons
         run: python build/china_panasonic.py
 
+      - name: Panasonic KX-FP7009/7006 ribbon
+        run: python build/china_panasonic_7009.py
+
       - name: Epson dot-matrix ribbons
         run: python build/china_epson_dot.py
 
