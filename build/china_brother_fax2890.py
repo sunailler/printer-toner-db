@@ -27,17 +27,19 @@
   · CM7310DNW Pro / CM7810DXF Pro / CS2610DNW：LT2610K/CMY + 高容 LT2610KH/CMYH；鼓架 LD2610
 
 七、增量补录通道
-  build/extra_models.json 里放 [[品牌, 组名, 机型表], ...]，本脚本最后统一并入；
+  build/extra_models*.json 里放 [[品牌, 组名, 机型表], ...]，本脚本最后统一并入；
   组名不存在则新建；组名已存在则把机型并入该组（只增不删，不覆盖原机型）。
-  后续补机型只改这个 json，不必动脚本。
+  后续补机型只加/改这些按文件名排序的 json，不必动脚本。
 
 幂等：机型已在组里就跳过；组不存在才新建；REWRITE 里的条目按整份重写。
 """
+import glob
 import json
 import os
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.json")
 EXTRA_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_models.json")
+EXTRA_GLOB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_models*.json")
 
 FAX_FAMILY = ["HL-2240", "HL-2240D", "HL-2250DN", "DCP-7057", "DCP-7060D",
               "MFC-7290", "MFC-7360", "MFC-7470D", "MFC-7860DN",
@@ -174,10 +176,10 @@ def main():
         G[:] = [g for g in G if not (g[0] == brand and str(g[1]).strip() == name)]
         deleted += before - len(G)
 
-    # 增量补录：build/extra_models.json 每条 [品牌, 组名, 机型表]
+    # 增量补录：build/extra_models*.json 每条 [品牌, 组名, 机型表]
     # 组名已存在则把新机型并入该组（只增不删），不存在才新建
-    if os.path.exists(EXTRA_JSON):
-        with open(EXTRA_JSON, encoding="utf-8") as f:
+    for _ef in sorted(glob.glob(EXTRA_GLOB)):
+        with open(_ef, encoding="utf-8") as f:
             for brand, name, models in json.load(f):
                 name = str(name).strip()
                 hit = [g for g in G if g[0] == brand and str(g[1]).strip() == name]
