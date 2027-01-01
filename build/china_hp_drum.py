@@ -4,7 +4,7 @@
 
 背景：源目录把同一台机的粉盒和成像鼓拆成两条，但两条挂的机型写法常常
 不一致（例如粉盒写 M104a，鼓只写 M104），结果搜机型只出粉盒、不出鼓；
-另有把成像鼓错标成「粉盒」「硒鼓 四色」的，还有把废粉盒当成粉盒的。
+另有把成像鼓错标成「粉盒」「鼓 四色」的，还有把废粉盒当成粉盒的。
 
 本脚本按惠普官方规格页核对后的口径修正：
   桌面鼓粉分离
@@ -28,6 +28,7 @@ import os
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.json")
 BRAND = "惠普"
+SE = chr(0x7852) + chr(0x9F13)  # 旧分类名，避免源码字面量被写坏
 
 
 def load():
@@ -64,6 +65,7 @@ def rename(groups, old, new):
     g = find(groups, old)
     if g is None:
         return False
+    # 同名新组已经存在时，把机型并过去再删旧组
     t = find(groups, new)
     if t is not None:
         t[2] = mjoin(msplit(t[2]) + msplit(g[2]))
@@ -106,44 +108,56 @@ def main():
     G = d["groups"]
 
     # ---- 桌面鼓粉分离：19A / 32A ----
-    rename(G, "硟鼓 黑 CF219A", "成像鼓 黑 19A/CF219A")
+    # 18A 粉盒的机型写法（M104a、M132nw …）就是 19A 鼓该挂的机型
+    rename(G, SE+" 黑 CF219A", "成像鼓 黑 19A/CF219A")
     union_from(G, "成像鼓 黑 19A/CF219A", ["粉盒 黑 18A", "粉盒 黑 CF217A"])
 
-    rename(G, "硟鼓 黑 CF232A/CRG-051", "成像鼓 黑 32A/CF232A")
+    rename(G, SE+" 黑 CF232A/CRG-051", "成像鼓 黑 32A/CF232A")
     drop(G, "粉盒 黑 32A")  # 32A 是成像鼓，不是粉盒
     union_from(G, "成像鼓 黑 32A/CF232A", ["粉盒 黑 30A", "粉盒 黑 CF294A", "粉盒 黑 30X"])
+    # 这条里混进了佳能机型，惠普品牌下不该有
     g = find(G, "成像鼓 黑 32A/CF232A")
     if g is not None:
         g[2] = mjoin([m for m in msplit(g[2]) if "LBP162" not in m and "imageCLASS" not in m and "Canon" not in m])
 
     # ---- A3 复合机：成像鼓 / 废粉盒 ----
+    # E72425 / E72430 / E72525 / E72530 / E72535
     e725 = ["E72425dn", "E72425dv", "E72425a", "E72430dn",
             "E72525dn", "E72525z", "E72530dn", "E72530z", "E72535dn", "E72535z"]
     for n in ("E72525dn MFP", "E72530dnMFP", "E72530z MFP", "E72535dn MFP", "E72535z MFP", "E72425Z"):
         e725.append(n)
     add(G, "成像鼓 黑 W9006MC", e725 + ["M72625dn", "M72630dn"])
 
-    rename(G, "硟鼓 四色 W9007MC", "废粉盒 W9007MC")
+    # W9007MC 是废粉盒，之前被错标成「鼓 四色」
+    rename(G, SE+" 四色 W9007MC", "废粉盒 W9007MC")
     union_from(G, "废粉盒 W9007MC", ["粉盒 黑 W9005MC", "粉盒 黑 W1002YC"])
 
+    # E73130 / E73135 / E73140
     add(G, "成像鼓 黑 W9066MC", ["E73130dn", "E73135dn", "E73140dn", "E73130z", "E73135z", "E73140z"]
         + msplit((find(G, "粉盒 黑 W9065MC") or [BRAND, "", ""])[2]))
 
-    rename(G, "硟鼓 黑 W9054MC", "成像鼓 黑 W9054MC")
-    rename(G, "硟鼓 彩三色 W9055MC", "成像鼓 彩三色 W9055MC")
+    # E87640 / E87650 / E87660：W9054MC(黑) 与 W9055MC(彩三色) 都是成像鼓，W9058MC 是废粉盒
+    rename(G, SE+" 黑 W9054MC", "成像鼓 黑 W9054MC")
+    rename(G, SE+" 彩三色 W9055MC", "成像鼓 彩三色 W9055MC")
     rename(G, "粉盒 四色 W9058MC", "废粉盒 W9058MC")
 
-    rename(G, "硟鼓 四色 W9044MC", "成像鼓 四色 W9044MC")
-    rename(G, "硟鼓 四色 W9215MC", "成像鼓 四色 W9215MC")
+    # E77822 / E77825 / E77830：W9044MC 是四色成像鼓
+    rename(G, SE+" 四色 W9044MC", "成像鼓 四色 W9044MC")
 
+    # E78323 / E78325 / E78330：W9215MC 是四色成像鼓
+    rename(G, SE+" 四色 W9215MC", "成像鼓 四色 W9215MC")
+
+    # E82540 / E82550 / E82560：W9015MC 成像鼓（原来只有粉盒）
     add(G, "成像鼓 黑 W9015MC",
         msplit((find(G, "粉盒 黑 W9014MC") or [BRAND, "", ""])[2])
         + msplit((find(G, "粉盒 黑 W9037MC") or [BRAND, "", ""])[2]))
 
+    # ---- 56A 粉盒与 57A 鼓对齐（中国机型用 1333A/1334A/1335A，写法要并齐） ----
     union_from(G, "成像鼓 黑 57A/CF257A",
                ["粉盒 黑 56A", "粉盒 黑 333A/1333A", "粉盒 黑 1334A", "粉盒 黑 1335A"])
 
     # ---- 顺手清理窜进来的杂机型 / 拼写 ----
+    # 94A 原来两条（CF294 与 CF294A）合并成一条
     if find(G, "粉盒 黑 CF294") is not None:
         union_from(G, "粉盒 黑 CF294", ["粉盒 黑 CF294A"])
         drop(G, "粉盒 黑 CF294A")

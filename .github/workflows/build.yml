@@ -75,6 +75,9 @@ jobs:
       - name: HP M404/M428 region merge
         run: python build/china_hp_m404.py
 
+      - name: HP drum units for split-cartridge & A3 MFP
+        run: python build/china_hp_drum.py
+
       - name: Epson ink 103 naming
         run: python build/china_epson_t00s.py
 
