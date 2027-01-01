@@ -90,6 +90,9 @@ jobs:
       - name: Huawei printers (X1 / B5 / P5 / V1)
         run: python build/china_huawei.py
 
+      - name: Domestic brands batch 2 (Xiaomi / Lanxum / TOEC / GreatWall / Aisino / HG / Founder)
+        run: python build/china_domestic_cn.py
+
       - name: Sync meta.json with data.json
         run: python build/meta_sync.py
 
