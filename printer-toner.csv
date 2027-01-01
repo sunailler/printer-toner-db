@@ -2902,9 +2902,9 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 京瓷,1135MFP,粉盒 黑 TK-1147
 京瓷,FS-1035MFP,粉盒 黑 TK-1147
 京瓷,P2235D,粉盒 黑 TK-1150
-京瓷,M2635dn,粉盒 黑 TK-1150
-京瓷,M2735dw,粉盒 黑 TK-1150
-京瓷,P2235DN,粉盒 黑 TK-1150
+京瓷,M2635DN,粉盒 黑 TK-1150
+京瓷,M2735DW,粉盒 黑 TK-1150
+京瓷,P2235dn,粉盒 黑 TK-1150
 京瓷,P2235dw,粉盒 黑 TK-1150
 京瓷,ECOSYS M2135dn,粉盒 黑 TK-1150
 京瓷,P2235D,粉盒 黑 TK-1150L
@@ -2939,7 +2939,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 京瓷,M2540dn,粉盒 黑 TK-1170
 京瓷,M2640idw,粉盒 黑 TK-1170
 京瓷,M 2040 DN,粉盒 黑 TK-1170
-京瓷,ECOSYS M2040dn,粉盒 黑 TK-1170
+京瓷,Ecosys M2040DN,粉盒 黑 TK-1170
 京瓷,ECOSYS M 2640 IDW,粉盒 黑 TK-1170
 京瓷,M 2540 dneM 2540 dnw,粉盒 黑 TK-1170
 京瓷,M2540DN,粉盒 黑 TK-1172
@@ -3556,7 +3556,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 京瓷,M30032i,粉盒 黑 TK-7130
 京瓷,Taskalfa MZ3200i,粉盒 黑 TK-7130
 京瓷,M30032i,粉盒 黑 TK-7130K
-京瓷,TASKalfa MZ3200i,粉盒 黑 TK-7130K
+京瓷,Taskalfa MZ3200i,粉盒 黑 TK-7130K
 京瓷,TASKalfa MZ3200i,粉盒 黑 TK-7137
 京瓷,TASKalfa MZ3200i,粉盒 黑 TK-7138
 京瓷,TASKalfa MZ3200i,粉盒 黑 TK-7139
@@ -5983,8 +5983,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,Pro9500,墨盒 品红 PGI-9M
 佳能,9500MarkⅡ,墨盒 品红 PGI-9M
 佳能,PIXMA iX7000,墨盒 品红 PGI-9M
-佳能,Pixus 990,墨盒 灰 BCI-321GY
-佳能,Pixus MP980,墨盒 灰 BCI-321GY
+佳能,PIXUS 990,墨盒 灰 BCI-321GY
+佳能,PIXUS MP980,墨盒 灰 BCI-321GY
 佳能,PIXUS 6230,墨盒 灰 BCI-326GY
 佳能,PIXUS 8130,墨盒 灰 BCI-326GY
 佳能,PIXUS 8230,墨盒 灰 BCI-326GY
@@ -8424,7 +8424,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,Color imageCLASS MF665Cdw,粉盒 品红 Cartridge 075M
 佳能,MF662Cdw,粉盒 品红 Cartridge 075M
 佳能,Color imageCLASS LBP647Cdw,粉盒 品红 Cartridge 075M
-佳能,LBP712CX,粉盒 品红 Cartridge040HM
+佳能,LBP712Cx,粉盒 品红 Cartridge040HM
 佳能,i-Sensys LBP710Cx,粉盒 品红 Cartridge040HM
 佳能,imageCLASS LBP712Cdn,粉盒 品红 Cartridge040HM
 佳能,M553X,粉盒 品红 Cartridge040HM
@@ -8434,7 +8434,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,M553DN,粉盒 品红 Cartridge040HM
 佳能,M577DN,粉盒 品红 Cartridge040HM
 佳能,LaserJet M553N,粉盒 品红 Cartridge040HM
-佳能,LBP712CX,粉盒 品红 Cartridge040M
+佳能,LBP712Cx,粉盒 品红 Cartridge040M
 佳能,i-Sensys LBP710Cx,粉盒 品红 Cartridge040M
 佳能,imageCLASS LBP712Cdn,粉盒 品红 Cartridge040M
 佳能,M553X,粉盒 品红 Cartridge040M
@@ -8745,7 +8745,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,Color imageCLASS MF665Cdw,粉盒 青 Cartridge 075HC
 佳能,MF662Cdw,粉盒 青 Cartridge 075HC
 佳能,Color imageCLASS LBP647Cdw,粉盒 青 Cartridge 075HC
-佳能,LBP712CX,粉盒 青 Cartridge040C
+佳能,LBP712Cx,粉盒 青 Cartridge040C
 佳能,i-Sensys LBP710Cx,粉盒 青 Cartridge040C
 佳能,imageCLASS LBP712Cdn,粉盒 青 Cartridge040C
 佳能,M553X,粉盒 青 Cartridge040C
@@ -8755,7 +8755,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,M553DN,粉盒 青 Cartridge040C
 佳能,M577DN,粉盒 青 Cartridge040C
 佳能,LaserJet M553N,粉盒 青 Cartridge040C
-佳能,LBP712CX,粉盒 青 Cartridge040HC
+佳能,LBP712Cx,粉盒 青 Cartridge040HC
 佳能,i-Sensys LBP710Cx,粉盒 青 Cartridge040HC
 佳能,imageCLASS LBP712Cdn,粉盒 青 Cartridge040HC
 佳能,M553X,粉盒 青 Cartridge040HC
@@ -9066,7 +9066,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,Color imageCLASS MF665Cdw,粉盒 黄 Cartridge 075Y
 佳能,MF662Cdw,粉盒 黄 Cartridge 075Y
 佳能,Color imageCLASS LBP647Cdw,粉盒 黄 Cartridge 075Y
-佳能,LBP712CX,粉盒 黄 Cartridge040HY
+佳能,LBP712Cx,粉盒 黄 Cartridge040HY
 佳能,i-Sensys LBP710Cx,粉盒 黄 Cartridge040HY
 佳能,imageCLASS LBP712Cdn,粉盒 黄 Cartridge040HY
 佳能,M553X,粉盒 黄 Cartridge040HY
@@ -9076,7 +9076,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,M553DN,粉盒 黄 Cartridge040HY
 佳能,M577DN,粉盒 黄 Cartridge040HY
 佳能,LaserJet M553N,粉盒 黄 Cartridge040HY
-佳能,LBP712CX,粉盒 黄 Cartridge040Y
+佳能,LBP712Cx,粉盒 黄 Cartridge040Y
 佳能,i-Sensys LBP710Cx,粉盒 黄 Cartridge040Y
 佳能,imageCLASS LBP712Cdn,粉盒 黄 Cartridge040Y
 佳能,M553X,粉盒 黄 Cartridge040Y
@@ -9507,7 +9507,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,i-SENSYS 312dn,粉盒 黑 Cartridge 41H
 佳能,i-SENSYS LBP310x,粉盒 黑 Cartridge 41H
 佳能,imageCLASS MF521i,粉盒 黑 Cartridge 41H
-佳能,LBP712CX,粉盒 黑 Cartridge040BK
+佳能,LBP712Cx,粉盒 黑 Cartridge040BK
 佳能,i-Sensys LBP710Cx,粉盒 黑 Cartridge040BK
 佳能,imageCLASS LBP712Cdn,粉盒 黑 Cartridge040BK
 佳能,M553X,粉盒 黑 Cartridge040BK
@@ -9517,7 +9517,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 佳能,M553DN,粉盒 黑 Cartridge040BK
 佳能,M577DN,粉盒 黑 Cartridge040BK
 佳能,LaserJet M553N,粉盒 黑 Cartridge040BK
-佳能,LBP712CX,粉盒 黑 Cartridge040HBK
+佳能,LBP712Cx,粉盒 黑 Cartridge040HBK
 佳能,i-Sensys LBP710Cx,粉盒 黑 Cartridge040HBK
 佳能,imageCLASS LBP712Cdn,粉盒 黑 Cartridge040HBK
 佳能,M553X,粉盒 黑 Cartridge040HBK
@@ -24281,8 +24281,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,M176FN,粉盒 品红 CF353A
 惠普,M177FW,粉盒 品红 CF353A
 惠普,color LaserJet Pro MFP M176,粉盒 品红 CF353A
-惠普,M553N,粉盒 品红 CF363A
-惠普,M553x,粉盒 品红 CF363A
+惠普,M553X,粉盒 品红 CF363A
+惠普,M553n,粉盒 品红 CF363A
 惠普,M577C,粉盒 品红 CF363A
 惠普,M577F,粉盒 品红 CF363A
 惠普,M577Z,粉盒 品红 CF363A
@@ -24293,8 +24293,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,Flow M577c,粉盒 品红 CF363A
 惠普,Color LaserJet Enterprise M552dn,粉盒 品红 CF363A
 惠普,Color LaserJet Enterprise MFP M577dn,粉盒 品红 CF363A
-惠普,M553N,粉盒 品红 CF363X
-惠普,M553x,粉盒 品红 CF363X
+惠普,M553X,粉盒 品红 CF363X
+惠普,M553n,粉盒 品红 CF363X
 惠普,M577C,粉盒 品红 CF363X
 惠普,M577F,粉盒 品红 CF363X
 惠普,M577Z,粉盒 品红 CF363X
@@ -24730,8 +24730,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,M176FN,粉盒 青 CF351A
 惠普,M177FW,粉盒 青 CF351A
 惠普,color LaserJet Pro MFP M176,粉盒 青 CF351A
-惠普,M553N,粉盒 青 CF361A
-惠普,M553x,粉盒 青 CF361A
+惠普,M553X,粉盒 青 CF361A
+惠普,M553n,粉盒 青 CF361A
 惠普,M577C,粉盒 青 CF361A
 惠普,M577F,粉盒 青 CF361A
 惠普,M577Z,粉盒 青 CF361A
@@ -24742,8 +24742,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,Flow M577c,粉盒 青 CF361A
 惠普,Color LaserJet Enterprise M552dn,粉盒 青 CF361A
 惠普,Color LaserJet Enterprise MFP M577dn,粉盒 青 CF361A
-惠普,M553N,粉盒 青 CF361X
-惠普,M553x,粉盒 青 CF361X
+惠普,M553X,粉盒 青 CF361X
+惠普,M553n,粉盒 青 CF361X
 惠普,M577C,粉盒 青 CF361X
 惠普,M577F,粉盒 青 CF361X
 惠普,M577Z,粉盒 青 CF361X
@@ -25176,8 +25176,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,M176FN,粉盒 黄 CF352A
 惠普,M177FW,粉盒 黄 CF352A
 惠普,color LaserJet Pro MFP M176,粉盒 黄 CF352A
-惠普,M553N,粉盒 黄 CF362A
-惠普,M553x,粉盒 黄 CF362A
+惠普,M553X,粉盒 黄 CF362A
+惠普,M553n,粉盒 黄 CF362A
 惠普,M577C,粉盒 黄 CF362A
 惠普,M577F,粉盒 黄 CF362A
 惠普,M577Z,粉盒 黄 CF362A
@@ -25188,8 +25188,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,Flow M577c,粉盒 黄 CF362A
 惠普,Color LaserJet Enterprise M552dn,粉盒 黄 CF362A
 惠普,Color LaserJet Enterprise MFP M577dn,粉盒 黄 CF362A
-惠普,M553N,粉盒 黄 CF362X
-惠普,M553x,粉盒 黄 CF362X
+惠普,M553X,粉盒 黄 CF362X
+惠普,M553n,粉盒 黄 CF362X
 惠普,M577C,粉盒 黄 CF362X
 惠普,M577F,粉盒 黄 CF362X
 惠普,M577Z,粉盒 黄 CF362X
@@ -25589,12 +25589,12 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,138pnw,粉盒 黑 110A
 惠普,137fnw,粉盒 黑 110A
 惠普,HP139FNW,粉盒 黑 110A
-惠普,Laser 107w,粉盒 黑 110A
+惠普,Laser 107r,粉盒 黑 110A
 惠普,laser 107a,粉盒 黑 110A
-惠普,laser 107r,粉盒 黑 110A
-惠普,Laser MFP 135a,粉盒 黑 110A
-惠普,Laser MFP 135r,粉盒 黑 110A
+惠普,laser 107w,粉盒 黑 110A
 惠普,Laser MFP 135w,粉盒 黑 110A
+惠普,laser MFP 135a,粉盒 黑 110A
+惠普,laser MFP 135r,粉盒 黑 110A
 惠普,178nw,粉盒 黑 118A
 惠普,Color Laser 150a,粉盒 黑 118A
 惠普,Color Laser 150w,粉盒 黑 118A
@@ -26179,9 +26179,9 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,400 M401d,粉盒 黑 CF280A
 惠普,MFP M425dw,粉盒 黑 CF280A
 惠普,6600,粉盒 黑 CF280X
-惠普,M401N,粉盒 黑 CF280X
 惠普,M401a,粉盒 黑 CF280X
 惠普,M401d,粉盒 黑 CF280X
+惠普,M401n,粉盒 黑 CF280X
 惠普,M401DN,粉盒 黑 CF280X
 惠普,M401DW,粉盒 黑 CF280X
 惠普,M425DN,粉盒 黑 CF280X
@@ -26189,7 +26189,7 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,P2055d,粉盒 黑 CF280X
 惠普,P2055x,粉盒 黑 CF280X
 惠普,LBP6300,粉盒 黑 CF280X
-惠普,M401DNE,粉盒 黑 CF280X
+惠普,M401dne,粉盒 黑 CF280X
 惠普,P2055dn,粉盒 黑 CF280X
 惠普,400 M401,粉盒 黑 CF280X
 惠普,MF5870dn,粉盒 黑 CF280X
@@ -26309,8 +26309,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,M176FN,粉盒 黑 CF350A
 惠普,M177FW,粉盒 黑 CF350A
 惠普,color LaserJet Pro MFP M176,粉盒 黑 CF350A
-惠普,M553N,粉盒 黑 CF360A
-惠普,M553x,粉盒 黑 CF360A
+惠普,M553X,粉盒 黑 CF360A
+惠普,M553n,粉盒 黑 CF360A
 惠普,M577C,粉盒 黑 CF360A
 惠普,M577F,粉盒 黑 CF360A
 惠普,M577Z,粉盒 黑 CF360A
@@ -26321,8 +26321,8 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 惠普,Flow M577c,粉盒 黑 CF360A
 惠普,Color LaserJet Enterprise M552dn,粉盒 黑 CF360A
 惠普,Color LaserJet Enterprise MFP M577dn,粉盒 黑 CF360A
-惠普,M553N,粉盒 黑 CF360X
-惠普,M553x,粉盒 黑 CF360X
+惠普,M553X,粉盒 黑 CF360X
+惠普,M553n,粉盒 黑 CF360X
 惠普,M577C,粉盒 黑 CF360X
 惠普,M577F,粉盒 黑 CF360X
 惠普,M577Z,粉盒 黑 CF360X
@@ -29356,10 +29356,10 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 爱普生,Workforce ST-C8000,墨水 品红 T542320-S
 爱普生,ECOTANK Pro ET-5150,墨水 品红 T542320-S
 爱普生,ECOTANK Pro ET-5170,墨水 品红 T542320-S
-爱普生,ECOTANK Pro ET-5800,墨水 品红 T542320-S
 爱普生,ECOTANK Pro ET-5880,墨水 品红 T542320-S
+爱普生,EcoTank Pro ET-5800,墨水 品红 T542320-S
 爱普生,EcoTank Pro ET-5850,墨水 品红 T542320-S
-爱普生,ECOTANK Pro ET-16600,墨水 品红 T542320-S
+爱普生,EcoTank Pro ET-16600,墨水 品红 T542320-S
 爱普生,EcoTank Pro ET-16650,墨水 品红 T542320-S
 爱普生,L3150,墨水 品红 T544320-AL
 爱普生,L5190,墨水 品红 T544320-AL
@@ -29670,10 +29670,10 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 爱普生,Workforce ST-C8000,墨水 青 T542220-S
 爱普生,ECOTANK Pro ET-5150,墨水 青 T542220-S
 爱普生,ECOTANK Pro ET-5170,墨水 青 T542220-S
-爱普生,ECOTANK Pro ET-5800,墨水 青 T542220-S
 爱普生,ECOTANK Pro ET-5880,墨水 青 T542220-S
+爱普生,EcoTank Pro ET-5800,墨水 青 T542220-S
 爱普生,EcoTank Pro ET-5850,墨水 青 T542220-S
-爱普生,ECOTANK Pro ET-16600,墨水 青 T542220-S
+爱普生,EcoTank Pro ET-16600,墨水 青 T542220-S
 爱普生,EcoTank Pro ET-16650,墨水 青 T542220-S
 爱普生,L3150,墨水 青 T544220-AL
 爱普生,L5190,墨水 青 T544220-AL
@@ -29938,10 +29938,10 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 爱普生,Workforce ST-C8000,墨水 黄 T542420-S
 爱普生,ECOTANK Pro ET-5150,墨水 黄 T542420-S
 爱普生,ECOTANK Pro ET-5170,墨水 黄 T542420-S
-爱普生,ECOTANK Pro ET-5800,墨水 黄 T542420-S
 爱普生,ECOTANK Pro ET-5880,墨水 黄 T542420-S
+爱普生,EcoTank Pro ET-5800,墨水 黄 T542420-S
 爱普生,EcoTank Pro ET-5850,墨水 黄 T542420-S
-爱普生,ECOTANK Pro ET-16600,墨水 黄 T542420-S
+爱普生,EcoTank Pro ET-16600,墨水 黄 T542420-S
 爱普生,EcoTank Pro ET-16650,墨水 黄 T542420-S
 爱普生,L3150,墨水 黄 T544420-AL
 爱普生,L5190,墨水 黄 T544420-AL
@@ -30414,10 +30414,10 @@ UTAX,P-C2157w MFP,粉盒 黑 PK-5027K
 爱普生,Workforce ST-C8000,墨水 黑 T542120-S
 爱普生,ECOTANK Pro ET-5150,墨水 黑 T542120-S
 爱普生,ECOTANK Pro ET-5170,墨水 黑 T542120-S
-爱普生,ECOTANK Pro ET-5800,墨水 黑 T542120-S
 爱普生,ECOTANK Pro ET-5880,墨水 黑 T542120-S
+爱普生,EcoTank Pro ET-5800,墨水 黑 T542120-S
 爱普生,EcoTank Pro ET-5850,墨水 黑 T542120-S
-爱普生,ECOTANK Pro ET-16600,墨水 黑 T542120-S
+爱普生,EcoTank Pro ET-16600,墨水 黑 T542120-S
 爱普生,EcoTank Pro ET-16650,墨水 黑 T542120-S
 爱普生,L3150,墨水 黑 T544
 爱普生,L5190,墨水 黑 T544
