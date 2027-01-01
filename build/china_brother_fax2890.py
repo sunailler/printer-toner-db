@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""兄弟 + 柯美（柯尼卡美能达）国行机型补耗材。
+"""国行机型补耗材：兄弟 / 联想 / 柯美（柯尼卡美能达）。
 
-文件名沿用 china_brother_fax2890.py 以保持 build.yml 步骤不变；内容已扩为两家。
+文件名沿用 china_brother_fax2890.py 以保持 build.yml 步骤不变；内容已扩为多家。
 
 一、兄弟 FAX-2890 / FAX-2990（鼓粉分离）
   粉盒 TN-2215（1,200 页）、粉盒 TN-2225（2,600 页）、硒鼓 DR-2250（12,000 页）
-  同平台：HL-2240/2240D/2250DN、DCP-7057/7060D、MFC-7290/7360/7470D/7860DN、FAX-2890/2990
 
 二、兄弟智印系列 DCP-L2508DW / L2518DW / L2548DW / L2628DW / L2648DW
   粉盒 TN-2520（1,200 页）、粉盒 TN-2520XL（3,000 页）、硒鼓 DR-2520（15,000 页）
 
-三、柯美（柯尼卡美能达）国行 A3 复合机
+三、联想 LT2451 平台（M7400 Pro / M7405D 等）
+  粉盒 LT2451（1,500 页）、LT2451H（2,600 页）、鼓架 LD2451（12,000 页）
+  联想官网 LD2451 适用机型表：LJ2400 Pro/M7400 Pro/M7450F Pro/LJ2405/LJ2405D/LJ2455D/
+  LJ2605D/LJ2655DN/M7405D/M7605D/M7615DNA/M7455DNF/M7655DHF/M7675DXF/M7400W/M7405DW/
+  M7605DW/M7625DWA/M7626DNA/M7628DNA/M7685DXF/M7686DXF
+  注意：老款 M7400 / M7450F / LJ2400 走 LT2441 + LD2441，不要混进来。
+
+四、柯美（柯尼卡美能达）国行 A3 复合机
   · bizhub 7321i / 227i / 247i：粉盒 TN-119（5,500 页）、TN-119H（11,000 页）；
-    鼓组件 DR-114（60,000 页，中央国家机关政府采购中心商品页写明适用 bizhub 7321i、bizhub 227i）
+    鼓组件 DR-114（60,000 页，中央国家机关政府采购中心商品页写明适用 bizhub 7321i、227i）
   · bizhub 227 / 287 / 367：粉盒 TN-323（23,000 页）、鼓组件 DR-312（A7Y00RD，80,000 页）
   · bizhub C7222 / C7226（=C226/C266 平台）：粉盒 TN-224K/C/M/Y（黑 10,000 页、彩 5,000 页）
   · bizhub C7222i / C7228i：粉盒 TN-229K/C/M/Y（黑 10,000 页、彩 6,000 页）
-  · bizhub C7330i（30 页/分彩机，=C300i 平台）：粉盒 TN-328K/C/M/Y（28,000 页）、
-    鼓组件 DR-316K / DR-316C
-  同时修正原库里 TN-328、DR-316 的机型表（原把 C308/C368/C258 这类 TN-324/DR-313 平台
-  混进来了），并清掉几条重复条目。
+  · bizhub C7330i（30 页/分彩机，=C300i 平台）：粉盒 TN-328K/C/M/Y（28,000 页）、鼓组件 DR-316K/DR-316C
+  同时修正原库里 TN-328、DR-316 的机型表（原把 C308/C368/C258 这类 TN-324/DR-313 平台混进来了），
+  并清掉几条重复条目。
 
 幂等：机型已在组里就跳过；组不存在才新建；机型表按整份重写。
 """
@@ -36,6 +41,11 @@ FAX_FAMILY = ["HL-2240", "HL-2240D", "HL-2250DN", "DCP-7057", "DCP-7060D",
 L2500_FAMILY = ["DCP-L2508DW", "DCP-L2518DW", "DCP-L2548DW",
                 "DCP-L2628DW", "DCP-L2648DW"]
 
+LENOVO_2451 = ["LJ2400 Pro", "M7400 Pro", "M7450F Pro", "LJ2405", "LJ2405D", "LJ2455D",
+               "LJ2605D", "LJ2655DN", "M7405D", "M7605D", "M7615DNA", "M7455DNF",
+               "M7655DHF", "M7675DXF", "M7400W", "M7405DW", "M7605DW", "M7625DWA",
+               "M7626DNA", "M7628DNA", "M7685DXF", "M7686DXF"]
+
 KM_SMALL = ["bizhub 7321i", "bizhub 227i", "bizhub 247i"]
 KM_227 = ["bizhub 227", "bizhub 287", "bizhub 367"]
 KM_C7222 = ["bizhub C7222", "bizhub C7226"]
@@ -50,6 +60,7 @@ TARGETS = [
     ("兄弟", "TN-2520XL", "粉盒 TN-2520XL", L2500_FAMILY),
     ("兄弟", "TN-2520", "粉盒 TN-2520", L2500_FAMILY),
     ("兄弟", "DR-2520", "硒鼓 DR-2520", L2500_FAMILY),
+    ("联想", "LT2451", "粉盒 LT2451｜鼓架 LD2451", LENOVO_2451),
     ("柯尼卡美能达", "TN-119H", "粉盒 黑 TN-119H", KM_SMALL),
     ("柯尼卡美能达", "TN-119", "粉盒 黑 TN-119", KM_SMALL),
     ("柯尼卡美能达", "DR-114", "硒鼓 黑 DR-114", KM_SMALL),
@@ -96,7 +107,7 @@ def main():
     created = added = rewritten = deleted = 0
 
     def exact(key, name):
-        # 型号片段按结尾匹配，避免 TN-119 命中 TN-119H
+        # 精确组名优先，否则按型号结尾匹配，避免 TN-119 命中 TN-119H
         return [g for g in G if g[0] == key[0] and str(g[1]).strip() == name] or \
                [g for g in G if g[0] == key[0] and str(g[1]).strip().endswith(" " + key[1])]
 
@@ -133,9 +144,11 @@ def main():
 
     with open(PATH, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False)
-    print("brother+km fix: created=%d added=%d rewritten=%d deleted=%d groups=%d"
+    print("cn vendor fix: created=%d added=%d rewritten=%d deleted=%d groups=%d"
           % (created, added, rewritten, deleted, len(G)))
     for g in G:
+        if g[0] == "联想" and "2451" in g[1]:
+            print("  %s | %s" % (g[1], g[2]))
         if g[0] == "兄弟" and ("2520" in g[1] or "2215" in g[1] or "2225" in g[1] or "2250" in g[1]):
             print("  %s | %s" % (g[1], g[2]))
         if g[0] == "柯尼卡美能达" and any(k in g[1] for k in ("TN-119", "DR-114", "DR-312",
