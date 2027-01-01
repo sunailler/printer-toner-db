@@ -51,5 +51,9 @@
   ["柯尼卡美能达", "粉盒 青 TN321C（约25000页）", "C221;C281;C224;C224e;C284;C284e;C364;C364e;C7822;C7822e;C7828e"],
   ["柯尼卡美能达", "粉盒 品红 TN321M（约25000页）", "C221;C281;C224;C224e;C284;C284e;C364;C364e;C7822;C7822e;C7828e"],
   ["柯尼卡美能达", "粉盒 黄 TN321Y（约25000页）", "C221;C281;C224;C224e;C284;C284e;C364;C364e;C7822;C7822e;C7828e"],
-  ["佳能", "GI-890", "G3811"]
+  ["佳能", "GI-890", "G3811"],
+  ["惠普", "粉盒 黑 181Y/W1810Y（约4000页）", "328dnw Max;328sdnw Max;HP Laser MFP 328dnw Max;HP Laser MFP 328sdnw Max;HP Laser MFP 328dnw;HP Laser MFP 328sdnw"],
+  ["惠普", "硒鼓 黑 181A/W1816A", "328dnw Max;328sdnw Max;HP Laser MFP 328dnw Max;HP Laser MFP 328sdnw Max;303d;303dw;HP Laser 303d;HP Laser 303DW"],
+  ["惠普", "粉盒 黑 181A/W1810A", "303d;303dw;HP Laser 303d;HP Laser 303DW"],
+  ["惠普", "粉盒 黑 181X/W1810X", "303d;303dw;HP Laser 303d;HP Laser 303DW"]
 ]
