@@ -48,12 +48,18 @@
     CM7310DNW Pro 商品页（48002909）「零售硒鼓 LD2610/20,000 页；LT2610K:1,500 页、
     LT2610CMY:1,200 页、LT2610KH:3,000 页、LT2610CMYH:2,300 页」。
 
+七、增量补录通道
+  build/extra_models.json 里放 [[品牌, 组名, 机型表], ...]，本脚本最后统一并入；
+  组名已存在就跳过（不覆盖），后续补机型只改这个 json，不必动脚本。
+  联想 M8950DNF/M8950DN（LT401 平台）等增量条目都走这里。
+
 幂等：机型已在组里就跳过；组不存在才新建；机型表按整份重写。
 """
 import json
 import os
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.json")
+EXTRA_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_models.json")
 
 FAX_FAMILY = ["HL-2240", "HL-2240D", "HL-2250DN", "DCP-7057", "DCP-7060D",
               "MFC-7290", "MFC-7360", "MFC-7470D", "MFC-7860DN",
@@ -184,6 +190,15 @@ def main():
         before = len(G)
         G[:] = [g for g in G if not (g[0] == brand and str(g[1]).strip() == name)]
         deleted += before - len(G)
+
+    # 增量补录：build/extra_models.json 每条 [品牌, 组名, 机型表]，组名已存在就跳过
+    if os.path.exists(EXTRA_JSON):
+        with open(EXTRA_JSON, encoding="utf-8") as f:
+            for brand, name, models in json.load(f):
+                name = str(name).strip()
+                if not [g for g in G if g[0] == brand and str(g[1]).strip() == name]:
+                    G.append([brand, name, models])
+                    created += 1
 
     with open(PATH, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False)
