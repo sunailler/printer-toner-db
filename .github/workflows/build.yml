@@ -60,6 +60,9 @@ jobs:
       - name: Brother FAX-2890/2990 toner & drum
         run: python build/china_brother_fax2890.py
 
+      - name: Ricoh DD2433/DD2433C consumables fix
+        run: python build/china_ricoh_dd2433.py
+
       - name: JD gap fill batch 1
         run: python build/china_jd_fix.py
 
