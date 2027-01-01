@@ -15,45 +15,29 @@
   联想官网 LD2451 适用机型表：LJ2400 Pro/M7400 Pro/M7450F Pro/LJ2405/LJ2405D/LJ2455D/
   LJ2605D/LJ2655DN/M7405D/M7605D/M7615DNA/M7455DNF/M7655DHF/M7675DXF/M7400W/M7405DW/
   M7605DW/M7625DWA/M7626DNA/M7628DNA/M7685DXF/M7686DXF
-  注意：老款 M7400 / M7450F / LJ2400 走 LT2441 + LD2441，不要混进来。
 
 四、联想 LT230SH / LD230S 平台（LJ2310N / LJ2320DN / M7365DNA 等，鼓粉分离）
   粉盒 LT230SH（2,200 页）、硒鼓 LD230S（10,000 页）
   依据：至像（联想打印）官网 Z26-LJ2320DN 商品页「零售硒鼓 LD230S/10000 页、
-  零售墨粉 LT230SH/2200 页」；至像官网 LD230S 商品页写明「适用于 LJ23X、M73X 系列」；
-  黑龙江省政采 LD230S 商品页列「适用 LJ2310N/LJ2320DN/M7365DNA」。
-  M7360DNW 为该平台同系机型（LT230SH 通用款标注 M7360 系列）。
+  零售墨粉 LT230SH/2200 页」；至像官网 LD230S 商品页写明「适用于 LJ23X、M73X 系列」。
 
 五、柯美（柯尼卡美能达）国行 A3 复合机
   · bizhub 7321i / 227i / 247i：粉盒 TN-119（5,500 页）、TN-119H（11,000 页）；
-    鼓组件 DR-114（60,000 页，中央国家机关政府采购中心商品页写明适用 bizhub 7321i、227i）
-  · bizhub 227 / 287 / 367：粉盒 TN-323（23,000 页）、鼓组件 DR-312（A7Y00RD，80,000 页）
-  · bizhub C7222 / C7226（=C226/C266 平台）：粉盒 TN-224K/C/M/Y（黑 10,000 页、彩 5,000 页）
-  · bizhub C7222i / C7228i：粉盒 TN-229K/C/M/Y（黑 10,000 页、彩 6,000 页）
-  · bizhub C7330i（30 页/分彩机，=C300i 平台）：粉盒 TN-328K/C/M/Y（28,000 页）、鼓组件 DR-316K/DR-316C
-  同时修正原库里 TN-328、DR-316 的机型表（原把 C308/C368/C258 这类 TN-324/DR-313 平台混进来了），
-  并清掉几条重复条目。
+    鼓组件 DR-114（60,000 页）
+  · bizhub 227 / 287 / 367：粉盒 TN-323（23,000 页）、鼓组件 DR-312
+  · bizhub C7222 / C7226：粉盒 TN-224K/C/M/Y；C7222i / C7228i：TN-229K/C/M/Y
+  · bizhub C7330i（=C300i 平台）：粉盒 TN-328K/C/M/Y、鼓组件 DR-316K/DR-316C
 
 六、联想至像 CM7310 彩色激光平台（CM7310DNW 与 CM7310DNW Pro 是两代耗材，不能混）
-  · CM7310DNW / CM7810DXF：粉盒 LT7310K（1,400 页）、LT7310C/M/Y（1,300 页）；
-    高容 LT7310KH（3,000 页）、LT7310CH/MH/YH（2,300 页）；
-    鼓架 LD7310K / LD7310CMY（均 18,000 页，四鼓套装 LD7310）
-    依据：至像官网 LD7310K（商品码 43003097）「18,000 页，适用 CM7310DNW、CM7810DXF」；
-    LD7310 四鼓套装（43003095）「四鼓均 18,000 页，LD7310K*1 + LD7310CMY*3」；
-    陕西省政府采购网 LT7310C 商品标题「约 1,300 页，适用 CM7310DNW、CM7810DXF」。
-  · CM7310DNW Pro / CM7810DXF Pro / CS2610DNW：粉盒 LT2610K（1,500 页）、
-    LT2610CMY（1,200 页）；高容 LT2610KH（3,000 页）、LT2610CMYH（2,300 页）；
-    鼓架 LD2610（20,000 页）
-    依据：至像官网 LT2610K（43003511）「1,500 页，适用 CM7310DNW Pro/CM7810DXF Pro/CS2610DNW」；
-    CM7310DNW Pro 商品页（48002909）「零售硒鼓 LD2610/20,000 页；LT2610K:1,500 页、
-    LT2610CMY:1,200 页、LT2610KH:3,000 页、LT2610CMYH:2,300 页」。
+  · CM7310DNW / CM7810DXF：LT7310K/C/M/Y + 高容 LT7310KH/CH/MH/YH；鼓架 LD7310K、LD7310CMY
+  · CM7310DNW Pro / CM7810DXF Pro / CS2610DNW：LT2610K/CMY + 高容 LT2610KH/CMYH；鼓架 LD2610
 
 七、增量补录通道
   build/extra_models.json 里放 [[品牌, 组名, 机型表], ...]，本脚本最后统一并入；
-  组名已存在就跳过（不覆盖），后续补机型只改这个 json，不必动脚本。
-  联想 M8950DNF/M8950DN（LT401 平台）等增量条目都走这里。
+  组名不存在则新建；组名已存在则把机型并入该组（只增不删，不覆盖原机型）。
+  后续补机型只改这个 json，不必动脚本。
 
-幂等：机型已在组里就跳过；组不存在才新建；机型表按整份重写。
+幂等：机型已在组里就跳过；组不存在才新建；REWRITE 里的条目按整份重写。
 """
 import json
 import os
@@ -191,14 +175,24 @@ def main():
         G[:] = [g for g in G if not (g[0] == brand and str(g[1]).strip() == name)]
         deleted += before - len(G)
 
-    # 增量补录：build/extra_models.json 每条 [品牌, 组名, 机型表]，组名已存在就跳过
+    # 增量补录：build/extra_models.json 每条 [品牌, 组名, 机型表]
+    # 组名已存在则把新机型并入该组（只增不删），不存在才新建
     if os.path.exists(EXTRA_JSON):
         with open(EXTRA_JSON, encoding="utf-8") as f:
             for brand, name, models in json.load(f):
                 name = str(name).strip()
-                if not [g for g in G if g[0] == brand and str(g[1]).strip() == name]:
+                hit = [g for g in G if g[0] == brand and str(g[1]).strip() == name]
+                if not hit:
                     G.append([brand, name, models])
                     created += 1
+                    continue
+                for g in hit:
+                    cur = [m for m in str(g[2]).split(";") if m]
+                    for m in [x for x in str(models).split(";") if x]:
+                        if m not in cur:
+                            cur.append(m)
+                            added += 1
+                    g[2] = ";".join(cur)
 
     with open(PATH, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False)
